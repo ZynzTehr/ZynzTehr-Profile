@@ -913,11 +913,21 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
     await scrollToYAndFlushScrub(page, slideOverY);
     await maybeCapture(page, "desktop-midpoint-05-slideover.png");
 
-    const slideOver = await page.evaluate(() => ({
-      portfolioTop: Math.round(document.getElementById("portfolio")?.getBoundingClientRect().top ?? -999),
-      connectTop: Math.round(document.getElementById("connect")?.getBoundingClientRect().top ?? -999),
-    }));
-    expect(slideOver.portfolioTop).toBe(0);
+    const slideOver = await page.evaluate(() => {
+      const portfolio = document.getElementById("portfolio");
+      const pr = portfolio?.getBoundingClientRect();
+      const expectedStickyTop = portfolio
+        ? Math.round(Math.min(0, window.innerHeight - portfolio.offsetHeight))
+        : -999;
+      return {
+        portfolioTop: Math.round(pr?.top ?? -999),
+        portfolioBottom: Math.round(pr?.bottom ?? -999),
+        expectedStickyTop,
+        connectTop: Math.round(document.getElementById("connect")?.getBoundingClientRect().top ?? -999),
+      };
+    });
+    expect(Math.abs(slideOver.portfolioTop - slideOver.expectedStickyTop)).toBeLessThanOrEqual(1);
+    expect(Math.abs(slideOver.portfolioBottom - 900)).toBeLessThanOrEqual(1);
     expect(slideOver.connectTop).toBeGreaterThan(80);
     expect(slideOver.connectTop).toBeLessThan(760);
     expect(await findOverlappingVisibleText(page)).toEqual([]);

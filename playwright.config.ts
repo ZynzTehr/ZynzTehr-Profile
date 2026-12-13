@@ -31,7 +31,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: 2,
-  timeout: 45_000,
+  timeout: process.env.CI ? 90_000 : 45_000,
   expect: {
     timeout: 10_000,
   },

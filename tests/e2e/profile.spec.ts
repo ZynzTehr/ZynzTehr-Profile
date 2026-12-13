@@ -648,11 +648,17 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
         await page.hover('[data-slot="journey-center-slot"]');
         await page.mouse.move(20, 20);
         await page.hover('[data-slot="journey-center-slot"]');
-        await page.waitForTimeout(220);
-        const afterMidHover = await page.evaluate(
-          () => document.querySelector<HTMLVideoElement>('video[data-slot="hero-transition-video"]')?.currentTime ?? 0,
-        );
-        expect(afterMidHover).toBeGreaterThan(1.2);
+        await expect
+          .poll(
+            () =>
+              page.evaluate(
+                () =>
+                  document.querySelector<HTMLVideoElement>('video[data-slot="hero-transition-video"]')
+                    ?.currentTime ?? 0,
+              ),
+            { timeout: 3000 },
+          )
+          .toBeGreaterThan(1.2);
 
         await page.mouse.move(20, 20);
         await page.evaluate(() => {
@@ -661,18 +667,32 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
             vid.currentTime = vid.duration - 0.1;
           }
         });
-        await page.waitForTimeout(350);
-        const rested = await page.evaluate(
-          () => document.querySelector<HTMLVideoElement>('video[data-slot="hero-transition-video"]')?.paused ?? false,
-        );
-        expect(rested).toBe(true);
+        await expect
+          .poll(
+            () =>
+              page.evaluate(
+                () =>
+                  document.querySelector<HTMLVideoElement>('video[data-slot="hero-transition-video"]')
+                    ?.paused ?? false,
+              ),
+            { timeout: 4000 },
+          )
+          .toBe(true);
 
         await page.hover('[data-slot="journey-center-slot"]');
-        await page.waitForTimeout(200);
-        const retriggered = await page.evaluate(
-          () => !(document.querySelector<HTMLVideoElement>('video[data-slot="hero-transition-video"]')?.paused ?? true),
-        );
-        expect(retriggered).toBe(true);
+        await expect
+          .poll(
+            () =>
+              page.evaluate(
+                () =>
+                  !(
+                    document.querySelector<HTMLVideoElement>('video[data-slot="hero-transition-video"]')
+                      ?.paused ?? true
+                  ),
+              ),
+            { timeout: 3000 },
+          )
+          .toBe(true);
       }
     }
 
@@ -836,11 +856,17 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
         await page.hover('[data-slot="portfolio-print-frame"]');
         await page.mouse.move(20, 20);
         await page.hover('[data-slot="portfolio-print-frame"]');
-        await page.waitForTimeout(220);
-        const afterMidHover = await page.evaluate(
-          () => document.querySelector<HTMLVideoElement>('video[data-slot="portfolio-porch-video"]')?.currentTime ?? 0,
-        );
-        expect(afterMidHover).toBeGreaterThan(1.2);
+        await expect
+          .poll(
+            () =>
+              page.evaluate(
+                () =>
+                  document.querySelector<HTMLVideoElement>('video[data-slot="portfolio-porch-video"]')
+                    ?.currentTime ?? 0,
+              ),
+            { timeout: 3000 },
+          )
+          .toBeGreaterThan(1.2);
 
         await page.mouse.move(20, 20);
         await page.evaluate(() => {
@@ -849,18 +875,32 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
             vid.currentTime = vid.duration - 0.1;
           }
         });
-        await page.waitForTimeout(350);
-        const porchRested = await page.evaluate(
-          () => document.querySelector<HTMLVideoElement>('video[data-slot="portfolio-porch-video"]')?.paused ?? false,
-        );
-        expect(porchRested).toBe(true);
+        await expect
+          .poll(
+            () =>
+              page.evaluate(
+                () =>
+                  document.querySelector<HTMLVideoElement>('video[data-slot="portfolio-porch-video"]')
+                    ?.paused ?? false,
+              ),
+            { timeout: 4000 },
+          )
+          .toBe(true);
 
         await page.hover('[data-slot="portfolio-print-frame"]');
-        await page.waitForTimeout(200);
-        const porchRetriggered = await page.evaluate(
-          () => !(document.querySelector<HTMLVideoElement>('video[data-slot="portfolio-porch-video"]')?.paused ?? true),
-        );
-        expect(porchRetriggered).toBe(true);
+        await expect
+          .poll(
+            () =>
+              page.evaluate(
+                () =>
+                  !(
+                    document.querySelector<HTMLVideoElement>('video[data-slot="portfolio-porch-video"]')
+                      ?.paused ?? true
+                  ),
+              ),
+            { timeout: 3000 },
+          )
+          .toBe(true);
       }
     }
 

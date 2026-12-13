@@ -2,6 +2,25 @@ import fs from "node:fs";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import stackBuildsData from "../../src/data/stackBuilds.json";
+
+type SyncedToolId = keyof typeof stackBuildsData.toolBuilds;
+type SyncedProject = (typeof stackBuildsData.projects)[keyof typeof stackBuildsData.projects];
+
+function expectedToolProjects(toolId: SyncedToolId): SyncedProject[] {
+  const map = stackBuildsData.projects as Record<string, SyncedProject>;
+  return stackBuildsData.toolBuilds[toolId]
+    .map((entry) => map[entry.projectId])
+    .filter((proj): proj is SyncedProject => Boolean(proj));
+}
+
+function firstReeledToolProject(toolId: SyncedToolId): SyncedProject {
+  const match = expectedToolProjects(toolId).find((proj) => Boolean(proj.reel));
+  if (!match) {
+    throw new Error(`Expected at least one project with a mirrored reel under tool "${toolId}"`);
+  }
+  return match;
+}
 
 const CONTACT_EMAIL = "jorgeforwork88@gmail.com";
 const PORTFOLIO_URL = "https://work.jorgebucio.com/";
@@ -759,16 +778,22 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
     await idbStageBtn.click();
     await page.waitForTimeout(380);
     await expect(stageStackBuilds).toContainText("Built with IndexedDB");
-    await expect(stageStackBuilds).toContainText("Fleet Pulse");
-    await expect(stageStackBuilds).toContainText("AniBeam");
+    for (const proj of expectedToolProjects("indexeddb")) {
+      await expect(stageStackBuilds).toContainText(proj.title);
+    }
     expect(await findOverlappingVisibleText(page)).toEqual([]);
     expect(await findFontFloorViolations(page, 14)).toEqual([]);
     await assertDomWideE1Invariants(page, "Desktop Act 03 IndexedDB selected");
 
     // Hovering a shipped build hangs its reel centred from the top of the chapter, ending near mid-screen
-    const fleetCard = page.locator('[data-slot="stage-stack-layer"] li[data-project-id="fleet-pulse"]');
+    const idbReeled = firstReeledToolProject("indexeddb");
+    const fleetCard = page.locator(
+      `[data-slot="stage-stack-layer"] li[data-project-id="${idbReeled.id}"]`,
+    );
     await fleetCard.hover();
-    const fleetReel = page.locator('[data-slot="stage-stack-layer"] [data-slot="build-reel"][data-project="fleet-pulse"]');
+    const fleetReel = page.locator(
+      `[data-slot="stage-stack-layer"] [data-slot="build-reel"][data-project="${idbReeled.id}"]`,
+    );
     await expect(fleetReel).toBeVisible();
     await expect(fleetReel).toHaveAttribute("data-placement", "hang");
     await page.waitForTimeout(1300);
@@ -789,7 +814,7 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
     await maybeCapture(page, "desktop-03-stack-reel.png");
     // The reel's canvas bleed must never cover the card's own links
     const liveLinkOnTop = await fleetCard
-      .getByRole("link", { name: "Fleet Pulse live deployment" })
+      .getByRole("link", { name: `${idbReeled.title} live deployment` })
       .evaluate((link) => {
         const r = link.getBoundingClientRect();
         return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === link;
@@ -806,9 +831,9 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
     await page.waitForTimeout(380);
     await maybeCapture(page, "desktop-03-stack-selected.png");
     await expect(stageStackBuilds).toContainText("Built with Vitest");
-    await expect(stageStackBuilds).toContainText("Fleet Pulse");
-    await expect(stageStackBuilds).toContainText("JobSeance");
-    await expect(stageStackBuilds).toContainText("TorqueLine");
+    for (const proj of expectedToolProjects("vitest")) {
+      await expect(stageStackBuilds).toContainText(proj.title);
+    }
     const activePocketBox = await stageStackBuilds.boundingBox();
     expect(activePocketBox).not.toBeNull();
     expect(activePocketBox!.x).toBeGreaterThan(360);
@@ -1037,9 +1062,12 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
           await mobileTsBtn.scrollIntoViewIfNeeded();
           await mobileTsBtn.tap();
           await page.waitForTimeout(340);
+          const tsReeled = firstReeledToolProject("typescript");
           const mobileInlineBuilds = page.locator('[data-act="03-stack"] [data-slot="stack-related-builds"]');
           await expect(mobileInlineBuilds).toContainText("Built with TypeScript");
-          await expect(mobileInlineBuilds).toContainText("JobSeance");
+          for (const proj of expectedToolProjects("typescript")) {
+            await expect(mobileInlineBuilds).toContainText(proj.title);
+          }
           const tsBox = await mobileTsBtn.boundingBox();
           const inlineBox = await mobileInlineBuilds.boundingBox();
           expect(tsBox).not.toBeNull();
@@ -1049,7 +1077,7 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
           expect(await findOverlappingVisibleText(page)).toEqual([]);
           await assertZeroAxeViolations(page, "Mobile Act 03 TypeScript inline builds");
 
-          const mobileReelToggle = mobileInlineBuilds.getByRole("button", { name: "JobSeance reel" });
+          const mobileReelToggle = mobileInlineBuilds.getByRole("button", { name: `${tsReeled.title} reel` });
           await mobileReelToggle.tap();
           await expect(mobileReelToggle).toHaveAttribute("aria-pressed", "true");
           const mobileReel = mobileInlineBuilds.locator('[data-slot="build-reel"][data-placement="inline"]');
@@ -1190,10 +1218,11 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
       const stackTs = page.locator('[data-act="03-stack"] button[data-tool-id="typescript"]');
       await stackTs.scrollIntoViewIfNeeded();
       await stackTs.tap();
+      const tsTabletReeled = firstReeledToolProject("typescript");
       const inlineBuilds = page.locator('[data-act="03-stack"] [data-slot="stack-related-builds"]');
       await expect(inlineBuilds).toContainText("Built with TypeScript");
       await expect(inlineBuilds).toContainText("Tap Reel to screen a build");
-      const reelToggle = inlineBuilds.getByRole("button", { name: "JobSeance reel" });
+      const reelToggle = inlineBuilds.getByRole("button", { name: `${tsTabletReeled.title} reel` });
       await reelToggle.tap();
       await expect(reelToggle).toHaveAttribute("aria-pressed", "true");
       const inlineReel = inlineBuilds.locator('[data-slot="build-reel"][data-placement="inline"]');
@@ -1274,7 +1303,8 @@ test.describe("The Atelier Folio (Monarch Edition) Phase 4 verification gauntlet
       await expect(sheet).toContainText("Built with PostgreSQL");
       await expect(sheet).toContainText("Tap Reel to screen a build");
 
-      const toggle = sheet.getByRole("button", { name: "Campfire of the Damned reel" });
+      const pgReeled = firstReeledToolProject("postgresql");
+      const toggle = sheet.getByRole("button", { name: `${pgReeled.title} reel` });
       await toggle.tap();
       await expect(toggle).toHaveAttribute("aria-pressed", "true");
       const hung = page.locator(`${stage} [data-slot="build-reel"][data-placement="hang"]`);

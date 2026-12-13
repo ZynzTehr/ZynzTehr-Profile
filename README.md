@@ -189,12 +189,12 @@ This repository, `ZynzTehr-Profile`, hosts two decoupled runtime deliverables fr
 | `src/canvas/MonarchReliefCanvas.tsx` | Lazy-loaded `three` WebGL displaced relief mesh, raking caustic lighting, and floating dust `Points` capped at `dpr <= 1.5` and active only in Act 00 | Yes, code-split into `three` chunk |
 | `src/components/` | `ChapterBar`, `ScrollPlumbBar`, `MenuOverlay`, `HeroJourneyStage`, `Act02Craft`, `Act03Stack`, `Act04Portfolio`, `Act05Connect`, `ColophonSheet`, `MagneticAction`, and Vitest component suites | Yes, excluding `*.test.tsx` |
 | `src/styles/` | Tailwind CSS v4 entry `index.css`, self-hosted `@fontsource*` font imports, metric-matched fallback faces, and custom paper and linen material classes in `materials.css` | Yes |
-| `public/` | Static `Yard Switch ZT` icons `icon.svg`, `favicon.ico`, and `apple-touch-icon.png`, `hero-monarch.{avif,webp,jpg}`, `portfolio-porch.{avif,webp,jpg}`, `paper-grain.webp`, and `Veo 3.1` `.webm` and `.mp4` video assets | Copied verbatim to `dist/` |
+| `public/` | Static `Yard Switch ZT` icons `icon.svg`, `favicon.ico`, and `apple-touch-icon.png`, `hero-monarch.{avif,webp,jpg}`, `portfolio-porch.{avif,webp,jpg}`, `paper-grain.webp`, `Veo 3.1` `.webm` and `.mp4` video assets, and mirrored build reels under `public/media/builds/` | Copied verbatim to `dist/` |
 | `docs/asset-requests.md` | Prompt and `ffmpeg` encoding specification for Google Labs Whisk and Google Labs Flow media drops | No |
-| `scripts/sync-stack-builds.mjs` and `scripts/sync-stack-builds.d.mts` | Idempotent GitHub repository sync script inspecting package manifests, workflows, and live deployment URLs to update `src/data/stackBuilds.json` | No |
+| `scripts/sync-stack-builds.mjs` and `scripts/sync-stack-builds.d.mts` | Idempotent GitHub repository sync script inspecting package manifests, workflows, and live deployment URLs to update `src/data/stackBuilds.json` and mirror content-keyed H.264 and WebP build reels into `public/media/builds/` from `assets-raw/builds/` or upstream trees | No |
 | `api/streak.js` and `api/streak.d.ts` | Vercel Node serverless SVG endpoint locked to GitHub login `ZynzTehr` | No, deployed as Vercel Function |
-| `profile-3d-contrib/` and `.github/workflows/` | Scheduled GitHub Actions `3d-contrib.yml`, `snake.yml`, and `sync-stack-builds.yml` plus generated 3D contribution SVGs consumed only by `README.md` | No |
-| `tests/e2e/profile.spec.ts` | Playwright and `@axe-core/playwright` end-to-end geometry, motion, accessibility, and `README.md` contract suite | No |
+| `profile-3d-contrib/`, `.github/ISSUE_TEMPLATE/`, `.github/actions/`, and `.github/workflows/` | GitHub Issue forms, push and pull request workflow `ci.yml`, composite dependency installer `setup-node-deps`, scheduled workflows `3d-contrib.yml`, `snake.yml`, and `sync-stack-builds.yml`, plus generated 3D contribution SVGs consumed only by `README.md` | No |
+| `tests/e2e/profile.spec.ts` and `tests/e2e/webkit.spec.ts` | Playwright and `@axe-core/playwright` desktop, midpoint, tablet, mobile, reduced-motion, `README.md`, and Safari WebKit regression suites | No |
 
 ---
 
@@ -237,19 +237,19 @@ Vite inspects `public/media/` at startup and injects three boolean constants dec
 
 * **Browser runtime.** The Web Profile makes zero runtime network calls to external APIs, analytics beacons, font CDNs, or databases. Clipboard access via `navigator.clipboard.writeText` runs only on explicit user click of the Copy Email button in `Act05Connect.tsx` and falls back to `window.getSelection` range selection if denied.
 * **Serverless runtime in `api/streak.js`.** Reads optional Vercel environment variable `PAT_1`, `GITHUB_TOKEN`, or `TOKEN` and issues `POST https://api.github.com/graphql` or public fallback `GET https://github.com/users/ZynzTehr/contributions` with a `5000ms` abort timeout.
-* **Scheduled GitHub Actions and Vercel build filter.** `.github/workflows/sync-stack-builds.yml` runs weekly on cron `15 0 * * 0` and on manual `workflow_dispatch` to execute `npm run sync:builds`, validate diffs with `npm run check`, `npm test`, and `npm run build`, and commit `src/data/stackBuilds.json` to `main` only when shipped repository metadata changed. `.github/workflows/3d-contrib.yml` runs on cron `0 0 * * *` to write updated SVGs to `profile-3d-contrib/` on `main`, and `.github/workflows/snake.yml` runs on cron `0 */12 * * *` to push snake SVGs to branch `output`. `vercel.json` configures `ignoreCommand` with `git diff --quiet "${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}" HEAD -- . ':!profile-3d-contrib' ':!README.md' ':!.github'` so updates to `src/data/stackBuilds.json` trigger fresh Vercel deployments while README-only telemetry commits skip unnecessary frontend builds and `/assets/*` retains immutable caching `max-age=31536000, immutable`.
+* **GitHub Actions CI, scheduled workflows, and Vercel build filter.** `.github/workflows/ci.yml` runs on pushes to `main` outside `profile-3d-contrib/` and on pull requests to verify strict TypeScript checks, Vitest suites, production Vite builds, Chrome Playwright and Axe checks on Ubuntu, and Safari WebKit checks on macOS. `.github/workflows/sync-stack-builds.yml` runs weekly on cron `15 0 * * 0` and on manual `workflow_dispatch` to execute `npm run sync:builds`, validate diffs across `src/data/stackBuilds.json` and `public/media/builds/` with `npm run check`, `npm test`, `npm run build`, and Chrome Playwright E2E, and commit changes to `main` only when shipped metadata or reels changed. `.github/workflows/3d-contrib.yml` runs on cron `0 0 * * *` to write updated SVGs to `profile-3d-contrib/` on `main`, and `.github/workflows/snake.yml` runs on cron `0 */12 * * *` to push snake SVGs to branch `output`. `vercel.json` configures `ignoreCommand` to verify the previous commit object exists in the clone and run `git diff --quiet "$base" HEAD -- . ':!profile-3d-contrib' ':!README.md' ':!.github'` so updates to `src/data/stackBuilds.json` or `public/media/builds/` trigger fresh Vercel deployments while README-only telemetry commits skip unnecessary frontend builds and `/assets/*` plus `/media/builds/*` retain immutable caching `max-age=31536000, immutable`.
 
 ---
 
 ## Verification
 
-Prerequisites: Node.js `>= 22`, `npm`, and either Playwright Chromium via `npx playwright install chromium` or local Google Chrome.
+Prerequisites: Node.js `>= 22`, `npm`, and Playwright Chrome or Chromium plus optional Playwright WebKit via `npx playwright install webkit` for Safari engine checks.
 
 ```bash
 npm ci
-npm run sync:builds # Optional live GitHub repository sync into src/data/stackBuilds.json
+npm run sync:builds # Optional live GitHub repository and reel sync into src/data/stackBuilds.json and public/media/builds/
 npm run check      # TypeScript strict typecheck across src/, api/, tests/, and config
 npm test           # Vitest unit and component suites for profileContent, sync script, api/streak, and Acts 00 to 05
 npm run build      # Production TypeScript and Vite bundle into dist/
-npm run test:e2e   # Playwright and @axe-core/playwright desktop, midpoint, mobile, and reduced-motion suite
+npm run test:e2e   # Playwright and @axe-core/playwright desktop, tablet, mobile, reduced-motion, and WebKit suites
 ```

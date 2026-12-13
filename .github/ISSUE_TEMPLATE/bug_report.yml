@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a visual, scroll, video, accessibility, API, or CI defect on jorgebucio.com or the repository workflows.
+title: "[Bug]: "
+labels:
+  - bug
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report reproducible defects in the Atelier Folio web profile, `/api/streak`, or repository automation.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      description: Which chapter or subsystem shows the defect?
+      options:
+        - Act 00 Hero and Monarch Relief Canvas
+        - Act 01 Journey
+        - Act 02 Capabilities and Craft
+        - Act 03 Technical Repertoire and Build Reels
+        - Act 04 Live Portfolio Portal
+        - Act 05 Direct Dispatch and Colophon Sheet
+        - Chapter Bar and Menu Sheet
+        - Serverless Streak SVG (/api/streak)
+        - GitHub Actions CI or Stack Sync
+        - README Telemetry Assets
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS, and viewport
+      description: Include device, OS version, browser engine, and approximate window size.
+      placeholder: "iOS 18.4 Safari on iPhone 15 (390x844) or Chrome 136 on macOS (1440x900)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact sequence from page load or command execution to trigger the bug.
+      placeholder: |
+        1. Open https://jorgebucio.com/ at 1440x900
+        2. Scroll to Chapter III (#stack)
+        3. Select IndexedDB and hover Fleet Pulse
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead, including console errors, screenshots, or failing CI run links.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened.
+    validations:
+      required: true

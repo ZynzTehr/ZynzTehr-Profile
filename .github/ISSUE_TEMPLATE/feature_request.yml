@@ -1,0 +1,50 @@
+name: Feature or enhancement
+description: Propose an interface refinement, accessibility improvement, content update, or automation enhancement.
+title: "[Enhancement]: "
+labels:
+  - enhancement
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose focused improvements that preserve the repository's read-only, form-free, six-act architecture.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target area
+      options:
+        - Visual choreography, shaders, or motion
+        - Chapter III repertoire and build reels
+        - Accessibility, keyboard, or reduced-motion UX
+        - Mobile or Safari WebKit behavior
+        - CI, testing, or repository sync automation
+        - Serverless /api/streak endpoint or README assets
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What gap, friction, or maintenance cost does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior and acceptance criteria
+      description: Concrete observable behavior when the change is complete.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Architecture invariants check
+      options:
+        - label: Preserves the Hero-Only Name Rule across Acts 01 through 05, dialogs, and media labels
+        - label: Keeps GitHub contribution widgets strictly inside README.md and out of the webpage DOM
+        - label: Introduces no forms, pricing tables, or case-study gallery clutter on jorgebucio.com

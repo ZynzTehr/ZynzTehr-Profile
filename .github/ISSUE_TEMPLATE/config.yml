@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Direct engineering or hiring inquiry
+    url: https://jorgebucio.com/#connect
+    about: Use the direct contact channels on jorgebucio.com for role, project, or collaboration inquiries rather than opening an issue.
+  - name: 3D WebGL Portfolio issues
+    url: https://github.com/ZynzTehr/ZynzTehr-Portfolio/issues
+    about: Report bugs or feedback specific to work.jorgebucio.com in the ZynzTehr-Portfolio repository.

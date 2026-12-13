@@ -2,19 +2,31 @@ import fs from "node:fs";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
-import stackBuildsData from "../../src/data/stackBuilds.json";
 
-type SyncedToolId = keyof typeof stackBuildsData.toolBuilds;
-type SyncedProject = (typeof stackBuildsData.projects)[keyof typeof stackBuildsData.projects];
+interface SyncedProject {
+  id: string;
+  title: string;
+  href: string;
+  sourceHref: string;
+  reel: { video: string; poster: string; source: string } | null;
+}
 
-function expectedToolProjects(toolId: SyncedToolId): SyncedProject[] {
-  const map = stackBuildsData.projects as Record<string, SyncedProject>;
-  return stackBuildsData.toolBuilds[toolId]
-    .map((entry) => map[entry.projectId])
+interface SyncedStackBuilds {
+  projects: Record<string, SyncedProject>;
+  toolBuilds: Record<string, Array<{ projectId: string; usage: string }>>;
+}
+
+const stackBuildsData = JSON.parse(
+  fs.readFileSync(path.resolve(import.meta.dirname, "../../src/data/stackBuilds.json"), "utf8"),
+) as SyncedStackBuilds;
+
+function expectedToolProjects(toolId: string): SyncedProject[] {
+  return (stackBuildsData.toolBuilds[toolId] ?? [])
+    .map((entry) => stackBuildsData.projects[entry.projectId])
     .filter((proj): proj is SyncedProject => Boolean(proj));
 }
 
-function firstReeledToolProject(toolId: SyncedToolId): SyncedProject {
+function firstReeledToolProject(toolId: string): SyncedProject {
   const match = expectedToolProjects(toolId).find((proj) => Boolean(proj.reel));
   if (!match) {
     throw new Error(`Expected at least one project with a mirrored reel under tool "${toolId}"`);

@@ -1,41 +1,45 @@
-# This workflow generates a 3D version of your GitHub contribution graph
 name: Generate 3D GitHub Contribution Graph
 
-# Define when this workflow should run
 on:
-  # Schedule it to run automatically at midnight UTC every day
   schedule:
     - cron: "0 0 * * *"
-  # Allow manual triggering from the GitHub Actions tab
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: generate-3d-contrib
+  cancel-in-progress: false
 
 jobs:
   build:
-    # The environment where the job will run
-    runs-on: ubuntu-latest
     name: generate-github-profile-3d-contrib
-    
-    # Grant permissions needed to commit and push the generated files back to the repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
-      
     steps:
-      # Step 1: Check out the repository's code so the workflow can access it
-      - uses: actions/checkout@v4
-      
-      # Step 2: Use a pre-built Action to generate the 3D contribution graph SVG files
-      - uses: yoshi389111/github-profile-3d-contrib@0.7.1
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Generate 3D contribution graph SVGs
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
         env:
-          # Use the repository's GitHub token for authentication
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Dynamically get your GitHub username
           USERNAME: ${{ github.repository_owner }}
-          
-      # Step 3: Commit the newly generated SVG files and push them back to the 'main' branch
-      - name: Commit & Push
+
+      - name: Commit and push updated 3D contribution SVGs
+        shell: bash
         run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git add -A .
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain -- profile-3d-contrib)" ]]; then
+            echo "No 3D contribution SVG changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- profile-3d-contrib
           git commit -m "Generated 3D contribution graph"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main

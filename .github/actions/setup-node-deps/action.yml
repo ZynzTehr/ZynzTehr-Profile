@@ -1,0 +1,64 @@
+name: Set up Node.js and locked npm dependencies
+description: Configures Node.js, restores or writes the lockfile-keyed npm cache, and runs a frozen npm ci install. Runs strictly after actions/checkout.
+
+inputs:
+  node-version:
+    description: Node.js major or semver version to install
+    required: false
+    default: "22"
+  cache-write:
+    description: Set to "true" on the single cache-writer job per OS; "false" uses read-only cache restore to avoid parallel cache-write races
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Validate composite action inputs and checkout state
+      shell: bash
+      env:
+        INPUT_NODE_VERSION: ${{ inputs.node-version }}
+        INPUT_CACHE_WRITE: ${{ inputs.cache-write }}
+      run: |
+        set -euo pipefail
+        if [[ ! -f "package-lock.json" ]]; then
+          echo "::error::package-lock.json not found. Run actions/checkout before setup-node-deps." >&2
+          exit 1
+        fi
+        if [[ ! "$INPUT_NODE_VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]]; then
+          echo "::error::Invalid node-version input: $INPUT_NODE_VERSION" >&2
+          exit 1
+        fi
+        if [[ "$INPUT_CACHE_WRITE" != "true" && "$INPUT_CACHE_WRITE" != "false" ]]; then
+          echo "::error::cache-write must be 'true' or 'false', got: $INPUT_CACHE_WRITE" >&2
+          exit 1
+        fi
+
+    - name: Set up Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Restore and save npm cache (writer)
+      if: inputs.cache-write == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.npm
+        key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+        restore-keys: |
+          npm-${{ runner.os }}-${{ runner.arch }}-
+
+    - name: Restore npm cache read-only (non-writer)
+      if: inputs.cache-write != 'true'
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.npm
+        key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+        restore-keys: |
+          npm-${{ runner.os }}-${{ runner.arch }}-
+
+    - name: Install locked dependencies
+      shell: bash
+      run: |
+        set -euo pipefail
+        npm ci --prefer-offline --no-audit

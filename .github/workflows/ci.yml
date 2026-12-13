@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "profile-3d-contrib/**"
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  verify:
+    name: Verify (Typecheck, Unit & Build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js and dependencies
+        uses: ./.github/actions/setup-node-deps
+        with:
+          node-version: "22"
+          cache-write: "true"
+
+      - name: Run strict TypeScript typecheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run check
+
+      - name: Run Vitest unit and component suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm test
+
+      - name: Build production bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run build
+
+  e2e-chromium:
+    name: E2E & Axe (Chrome / Ubuntu)
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js and dependencies
+        uses: ./.github/actions/setup-node-deps
+        with:
+          node-version: "22"
+          cache-write: "false"
+
+      - name: Ensure Google Chrome is installed for H.264 reel playback
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            npx playwright install --with-deps chrome
+          fi
+
+      - name: Run Playwright E2E and Axe accessibility suite
+        shell: bash
+        env:
+          CI: "true"
+          PLAYWRIGHT_CHANNEL: chrome
+        run: |
+          set -euo pipefail
+          npx playwright test --project=chromium
+
+      - name: Upload Playwright failure traces
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces-chromium
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  e2e-webkit:
+    name: E2E Safari Engine (WebKit / macOS)
+    needs: verify
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js and dependencies
+        uses: ./.github/actions/setup-node-deps
+        with:
+          node-version: "22"
+          cache-write: "true"
+
+      - name: Restore and save Playwright WebKit cache
+        id: webkit-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Caches/ms-playwright
+          key: playwright-webkit-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright WebKit browser
+        if: steps.webkit-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx playwright install webkit
+
+      - name: Run Safari WebKit regression suite
+        shell: bash
+        env:
+          CI: "true"
+        run: |
+          set -euo pipefail
+          npx playwright test --project=webkit-ipad
+
+      - name: Upload Playwright WebKit failure traces
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces-webkit
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

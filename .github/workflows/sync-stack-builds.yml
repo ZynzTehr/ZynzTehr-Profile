@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync-stack-builds
@@ -16,31 +16,41 @@ concurrency:
 jobs:
   sync:
     name: sync-stack-related-builds
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
+      - name: Set up Node.js and dependencies
+        uses: ./.github/actions/setup-node-deps
         with:
           node-version: "22"
-          cache: "npm"
+          cache-write: "true"
 
-      - name: Install locked dependencies
-        run: npm ci
-
-      - name: Install reel encoders (ffmpeg, cwebp)
+      - name: Ensure reel encoders (ffmpeg, cwebp) are available
+        shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg webp
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v cwebp >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg webp
+          fi
 
       - name: Sync stack builds and reels from GitHub repositories
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_OWNER: ${{ github.repository_owner }}
-        run: npm run sync:builds
+        run: |
+          set -euo pipefail
+          if [[ ! "$GITHUB_OWNER" =~ ^[A-Za-z0-9-]+$ ]]; then
+            echo "::error::Invalid GITHUB_OWNER: $GITHUB_OWNER" >&2
+            exit 1
+          fi
+          npm run sync:builds
 
       - name: Check whether stackBuilds.json or reels changed
         id: diff
@@ -48,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           # git status (not git diff) so newly mirrored, untracked reel files count
-          if [ -z "$(git status --porcelain -- src/data/stackBuilds.json public/media/builds)" ]; then
+          if [[ -z "$(git status --porcelain -- src/data/stackBuilds.json public/media/builds)" ]]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -56,15 +66,43 @@ jobs:
 
       - name: Typecheck updated data contract
         if: steps.diff.outputs.changed == 'true'
-        run: npm run check
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run check
 
       - name: Run unit and invariant suite
         if: steps.diff.outputs.changed == 'true'
-        run: npm test
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm test
 
       - name: Verify production bundle
         if: steps.diff.outputs.changed == 'true'
-        run: npm run build
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run build
+
+      - name: Ensure Google Chrome is installed for E2E verification
+        if: steps.diff.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            npx playwright install --with-deps chrome
+          fi
+
+      - name: Verify Playwright E2E and Axe invariants
+        if: steps.diff.outputs.changed == 'true'
+        shell: bash
+        env:
+          CI: "true"
+          PLAYWRIGHT_CHANNEL: chrome
+        run: |
+          set -euo pipefail
+          npx playwright test --project=chromium
 
       - name: Commit and push updated stackBuilds.json and reels
         if: steps.diff.outputs.changed == 'true'

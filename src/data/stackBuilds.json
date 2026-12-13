@@ -88,20 +88,20 @@
         "source": "borrowed"
       }
     },
-    "vscode-fx": {
-      "id": "vscode-fx",
-      "title": "VSCode FX",
-      "href": "https://marketplace.visualstudio.com/items?itemName=VSCodeFX.vscode-fx",
-      "sourceHref": "https://github.com/ZynzTehr/vscode-fx",
-      "reel": {
-        "video": "/media/builds/vscode-fx/reel-e0b01d0500.mp4",
-        "poster": "/media/builds/vscode-fx/reel-e0b01d0500.webp",
-        "source": "borrowed"
-      }
+    "nc-capstone": {
+      "id": "nc-capstone",
+      "title": "NC Capstone",
+      "href": "https://first-week-home.vercel.app/",
+      "sourceHref": "https://github.com/ZynzTehr/NC-Capstone",
+      "reel": null
     }
   },
   "toolBuilds": {
     "typescript": [
+      {
+        "projectId": "nc-capstone",
+        "usage": "Shipped NC Capstone deployment built and verified with TypeScript."
+      },
       {
         "projectId": "job-seance",
         "usage": "Typed ghost-job scoring rubrics, Prisma models, and Next.js route contracts."
@@ -109,13 +109,13 @@
       {
         "projectId": "torque-line",
         "usage": "Shared fleet diagnostic schemas validated across server actions and Zod."
-      },
-      {
-        "projectId": "vscode-fx",
-        "usage": "Typed VS Code extension runtime coordinating ten pure-CSS editor effects."
       }
     ],
     "react-19": [
+      {
+        "projectId": "nc-capstone",
+        "usage": "Shipped NC Capstone deployment built and verified with React 19."
+      },
       {
         "projectId": "ani-beam",
         "usage": "Manga panel discovery, mood-slider gacha pulls, and persistent title cards."
@@ -123,10 +123,6 @@
       {
         "projectId": "new-age-chess",
         "usage": "Real-time threat radar overlays, square-control heatmaps, and AI coaching."
-      },
-      {
-        "projectId": "campfire",
-        "usage": "Atmospheric story interface paired with a reactive pure-CSS campfire."
       }
     ],
     "nextjs": [
@@ -141,16 +137,16 @@
     ],
     "tailwind-css": [
       {
+        "projectId": "nc-capstone",
+        "usage": "Shipped NC Capstone deployment built and verified with Tailwind CSS."
+      },
+      {
         "projectId": "ani-beam",
         "usage": "Dynamic artwork-sampled color themes and responsive manga panel grids."
       },
       {
         "projectId": "job-seance",
         "usage": "Evidence scorecards and scam-risk breakdowns built on Tailwind CSS v4."
-      },
-      {
-        "projectId": "atelier-folio",
-        "usage": "Stone, limewash, and olive linen material tokens paired with editorial type."
       }
     ],
     "threejs": [
@@ -168,6 +164,10 @@
       }
     ],
     "gsap": [
+      {
+        "projectId": "nc-capstone",
+        "usage": "Shipped NC Capstone deployment built and verified with GSAP."
+      },
       {
         "projectId": "atelier-folio",
         "usage": "Pinned multi-act card flips, SplitText reveals, and SVG compass strokes."
@@ -259,19 +259,23 @@
     ],
     "vitest": [
       {
+        "projectId": "nc-capstone",
+        "usage": "Shipped NC Capstone deployment built and verified with Vitest."
+      },
+      {
         "projectId": "fleet-pulse",
         "usage": "Verifies dual mileage-and-calendar PM math, fuel splits, and backup merges."
       },
       {
         "projectId": "job-seance",
         "usage": "Unit tests rubric scoring and parser logic with zero live network calls."
-      },
-      {
-        "projectId": "torque-line",
-        "usage": "Fast contract suites covering diagnostic schemas and fleet state rules."
       }
     ],
     "playwright": [
+      {
+        "projectId": "nc-capstone",
+        "usage": "Shipped NC Capstone deployment built and verified with Playwright."
+      },
       {
         "projectId": "job-seance",
         "usage": "End-to-end browser verification of posting checks and authenticated flows."
@@ -279,13 +283,13 @@
       {
         "projectId": "torque-line",
         "usage": "Chromium E2E coverage across equipment records, diagnostics, and fuel logs."
-      },
-      {
-        "projectId": "atelier-folio",
-        "usage": "Scroll-midpoint geometry, 390px mobile layout, and zero-Axe violation gates."
       }
     ],
     "github-actions": [
+      {
+        "projectId": "nc-capstone",
+        "usage": "Shipped NC Capstone deployment built and verified with GitHub Actions."
+      },
       {
         "projectId": "webgl-portfolio",
         "usage": "Weekly scheduled repository sync and custom-domain Pages deployment."
@@ -293,13 +297,13 @@
       {
         "projectId": "atelier-folio",
         "usage": "Scheduled repository sync, 3D contribution SVGs, and verification gates."
-      },
-      {
-        "projectId": "job-seance",
-        "usage": "Continuous typecheck, Vitest, and Playwright verification on pull requests."
       }
     ],
     "vercel": [
+      {
+        "projectId": "nc-capstone",
+        "usage": "Shipped NC Capstone deployment built and verified with Vercel."
+      },
       {
         "projectId": "campfire",
         "usage": "Edge rewrites routing frontend assets and /api Hono functions in one project."
@@ -307,10 +311,6 @@
       {
         "projectId": "job-seance",
         "usage": "Preview and production deployments backed by branched Neon databases."
-      },
-      {
-        "projectId": "atelier-folio",
-        "usage": "Custom apex domain, 308 edge redirects, and CSP-hardened SVG functions."
       }
     ]
   }

@@ -88,19 +88,23 @@
         "source": "borrowed"
       }
     },
-    "nc-capstone": {
-      "id": "nc-capstone",
-      "title": "NC Capstone",
+    "pocketstead": {
+      "id": "pocketstead",
+      "title": "Pocketstead",
       "href": "https://first-week-home.vercel.app/",
-      "sourceHref": "https://github.com/ZynzTehr/NC-Capstone",
-      "reel": null
+      "sourceHref": "https://github.com/ZynzTehr/Pocketstead",
+      "reel": {
+        "video": "/media/builds/pocketstead/reel-970995d712.mp4",
+        "poster": "/media/builds/pocketstead/reel-970995d712.webp",
+        "source": "repo"
+      }
     }
   },
   "toolBuilds": {
     "typescript": [
       {
-        "projectId": "nc-capstone",
-        "usage": "Shipped NC Capstone deployment built and verified with TypeScript."
+        "projectId": "pocketstead",
+        "usage": "Free, static money guide for people returning home after release."
       },
       {
         "projectId": "job-seance",
@@ -113,8 +117,8 @@
     ],
     "react-19": [
       {
-        "projectId": "nc-capstone",
-        "usage": "Shipped NC Capstone deployment built and verified with React 19."
+        "projectId": "pocketstead",
+        "usage": "Free, static money guide for people returning home after release."
       },
       {
         "projectId": "ani-beam",
@@ -137,16 +141,16 @@
     ],
     "tailwind-css": [
       {
-        "projectId": "nc-capstone",
-        "usage": "Shipped NC Capstone deployment built and verified with Tailwind CSS."
-      },
-      {
-        "projectId": "ani-beam",
-        "usage": "Dynamic artwork-sampled color themes and responsive manga panel grids."
-      },
-      {
         "projectId": "job-seance",
         "usage": "Evidence scorecards and scam-risk breakdowns built on Tailwind CSS v4."
+      },
+      {
+        "projectId": "atelier-folio",
+        "usage": "Stone, limewash, and olive linen material tokens paired with editorial type."
+      },
+      {
+        "projectId": "torque-line",
+        "usage": "High-contrast shop-floor fleet tables and diagnostic drawer layouts."
       }
     ],
     "threejs": [
@@ -164,10 +168,6 @@
       }
     ],
     "gsap": [
-      {
-        "projectId": "nc-capstone",
-        "usage": "Shipped NC Capstone deployment built and verified with GSAP."
-      },
       {
         "projectId": "atelier-folio",
         "usage": "Pinned multi-act card flips, SplitText reveals, and SVG compass strokes."
@@ -259,8 +259,8 @@
     ],
     "vitest": [
       {
-        "projectId": "nc-capstone",
-        "usage": "Shipped NC Capstone deployment built and verified with Vitest."
+        "projectId": "pocketstead",
+        "usage": "Free, static money guide for people returning home after release."
       },
       {
         "projectId": "fleet-pulse",
@@ -273,8 +273,8 @@
     ],
     "playwright": [
       {
-        "projectId": "nc-capstone",
-        "usage": "Shipped NC Capstone deployment built and verified with Playwright."
+        "projectId": "pocketstead",
+        "usage": "Free, static money guide for people returning home after release."
       },
       {
         "projectId": "job-seance",
@@ -287,8 +287,8 @@
     ],
     "github-actions": [
       {
-        "projectId": "nc-capstone",
-        "usage": "Shipped NC Capstone deployment built and verified with GitHub Actions."
+        "projectId": "pocketstead",
+        "usage": "Free, static money guide for people returning home after release."
       },
       {
         "projectId": "webgl-portfolio",
@@ -301,8 +301,8 @@
     ],
     "vercel": [
       {
-        "projectId": "nc-capstone",
-        "usage": "Shipped NC Capstone deployment built and verified with Vercel."
+        "projectId": "pocketstead",
+        "usage": "Free, static money guide for people returning home after release."
       },
       {
         "projectId": "campfire",

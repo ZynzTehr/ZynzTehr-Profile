@@ -88,6 +88,17 @@
         "source": "borrowed"
       }
     },
+    "vscode-fx": {
+      "id": "vscode-fx",
+      "title": "VSCode FX",
+      "href": "https://marketplace.visualstudio.com/items?itemName=VSCodeFX.vscode-fx",
+      "sourceHref": "https://github.com/ZynzTehr/vscode-fx",
+      "reel": {
+        "video": "/media/builds/vscode-fx/reel-d0028588c4.mp4",
+        "poster": "/media/builds/vscode-fx/reel-d0028588c4.webp",
+        "source": "borrowed"
+      }
+    },
     "pocketstead": {
       "id": "pocketstead",
       "title": "Pocketstead",
@@ -104,21 +115,21 @@
     "typescript": [
       {
         "projectId": "pocketstead",
-        "usage": "Free, static money guide for people returning home after release."
+        "usage": "Typed money pockets and shortfall math, with no storage or network APIs."
       },
       {
         "projectId": "job-seance",
         "usage": "Typed ghost-job scoring rubrics, Prisma models, and Next.js route contracts."
       },
       {
-        "projectId": "torque-line",
-        "usage": "Shared fleet diagnostic schemas validated across server actions and Zod."
+        "projectId": "vscode-fx",
+        "usage": "Typed VS Code extension runtime coordinating ten pure-CSS editor effects."
       }
     ],
     "react-19": [
       {
         "projectId": "pocketstead",
-        "usage": "Free, static money guide for people returning home after release."
+        "usage": "Week planner, food and hardship guides, and credit routes in tab memory."
       },
       {
         "projectId": "ani-beam",
@@ -197,8 +208,8 @@
         "usage": "API service locking system prompts and pre-call database budget gates."
       },
       {
-        "projectId": "webgl-portfolio",
-        "usage": "Automated GitHub API sync script generating typed project metadata."
+        "projectId": "vscode-fx",
+        "usage": "Extension Host lifecycle commands and theme-aware CSS injection pipeline."
       }
     ],
     "hono": [
@@ -260,7 +271,7 @@
     "vitest": [
       {
         "projectId": "pocketstead",
-        "usage": "Free, static money guide for people returning home after release."
+        "usage": "Unit tests spending-plan math, resume and QR codes, and pinned packages."
       },
       {
         "projectId": "fleet-pulse",
@@ -274,7 +285,7 @@
     "playwright": [
       {
         "projectId": "pocketstead",
-        "usage": "Free, static money guide for people returning home after release."
+        "usage": "Eleven Chromium and WebKit suites, each guarded against outside requests."
       },
       {
         "projectId": "job-seance",
@@ -288,7 +299,7 @@
     "github-actions": [
       {
         "projectId": "pocketstead",
-        "usage": "Free, static money guide for people returning home after release."
+        "usage": "Lint, test and build gates, weekly link checks, and a live privacy audit."
       },
       {
         "projectId": "webgl-portfolio",
@@ -302,7 +313,7 @@
     "vercel": [
       {
         "projectId": "pocketstead",
-        "usage": "Free, static money guide for people returning home after release."
+        "usage": "Static export behind a self-only CSP that blocks every network request."
       },
       {
         "projectId": "campfire",

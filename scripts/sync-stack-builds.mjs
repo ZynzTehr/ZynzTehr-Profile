@@ -230,6 +230,19 @@ export const CURATED_REPO_METADATA = {
       "github-actions": "Automated VSIX packaging and release verification workflow.",
     },
   },
+  Pocketstead: {
+    id: "pocketstead",
+    title: "Pocketstead",
+    fallbackHref: "https://first-week-home.vercel.app/",
+    usageByTool: {
+      typescript: "Typed money pockets and shortfall math, with no storage or network APIs.",
+      "react-19": "Week planner, food and hardship guides, and credit routes in tab memory.",
+      vitest: "Unit tests spending-plan math, resume and QR codes, and pinned packages.",
+      playwright: "Eleven Chromium and WebKit suites, each guarded against outside requests.",
+      "github-actions": "Lint, test and build gates, weekly link checks, and a live privacy audit.",
+      vercel: "Static export behind a self-only CSP that blocks every network request.",
+    },
+  },
 };
 
 /**
@@ -239,24 +252,24 @@ export const CURATED_REPO_METADATA = {
  * baseline by pushedAt recency so fresh deployments surface immediately.
  */
 export const BASELINE_TOOL_PRIORITY = {
-  typescript: ["job-seance", "torque-line", "vscode-fx", "ani-beam", "atelier-folio"],
-  "react-19": ["ani-beam", "new-age-chess", "campfire", "job-seance", "torque-line"],
+  typescript: ["pocketstead", "job-seance", "vscode-fx", "torque-line", "ani-beam", "atelier-folio"],
+  "react-19": ["pocketstead", "ani-beam", "new-age-chess", "campfire", "job-seance", "torque-line"],
   nextjs: ["job-seance", "torque-line"],
   "tailwind-css": ["ani-beam", "job-seance", "atelier-folio", "torque-line", "campfire"],
   threejs: ["webgl-portfolio", "atelier-folio", "new-age-chess"],
   gsap: ["atelier-folio", "webgl-portfolio"],
   motion: ["torque-line", "atelier-folio"],
-  nodejs: ["ani-beam", "campfire", "webgl-portfolio", "job-seance", "vscode-fx"],
+  nodejs: ["ani-beam", "campfire", "vscode-fx", "webgl-portfolio", "job-seance"],
   hono: ["campfire"],
   postgresql: ["campfire", "job-seance", "ani-beam", "torque-line"],
   prisma: ["job-seance"],
   indexeddb: ["fleet-pulse", "ani-beam"],
   "claude-api": ["job-seance", "torque-line"],
   "gemini-vision": ["fleet-pulse", "campfire"],
-  vitest: ["fleet-pulse", "job-seance", "torque-line", "campfire", "atelier-folio"],
-  playwright: ["job-seance", "torque-line", "atelier-folio"],
-  "github-actions": ["webgl-portfolio", "atelier-folio", "job-seance", "new-age-chess", "vscode-fx"],
-  vercel: ["campfire", "job-seance", "atelier-folio", "fleet-pulse", "torque-line", "ani-beam"],
+  vitest: ["pocketstead", "fleet-pulse", "job-seance", "torque-line", "campfire", "atelier-folio"],
+  playwright: ["pocketstead", "job-seance", "torque-line", "atelier-folio"],
+  "github-actions": ["pocketstead", "webgl-portfolio", "atelier-folio", "job-seance", "new-age-chess", "vscode-fx"],
+  vercel: ["pocketstead", "campfire", "job-seance", "atelier-folio", "fleet-pulse", "torque-line", "ani-beam"],
 };
 
 const RETIRED_SKILL_WORDS = /\b(motoko|icp|jquery|bootstrap|ejs)\b/gi;

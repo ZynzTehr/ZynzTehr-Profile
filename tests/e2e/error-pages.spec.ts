@@ -108,8 +108,12 @@ test.describe("Wrong Spur error surfaces", () => {
     try {
       await page.goto("/a/b/c");
       await page.waitForTimeout(200);
-      const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length);
-      expect(running).toBe(0);
+      // The site's reduced-motion rule turns every change into a 0.01 ms transition, so a late arrival (the light
+      // layer's canvas on a slow machine) can leave one mid-frame. Only something that visibly moves fails.
+      const moving = await page.evaluate(
+        () => document.getAnimations().filter((a) => a.playState === "running" && Number(a.effect?.getTiming().duration) > 1).length,
+      );
+      expect(moving).toBe(0);
       await expect(page.locator(".yard-art--wide .ya-car")).toHaveCSS("opacity", "1");
       await page.locator(".yard-go").click();
       await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/, { timeout: 2000 });

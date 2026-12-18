@@ -8,9 +8,11 @@ import { ColophonSheet } from "./components/ColophonSheet";
 import { HeroJourneyStage } from "./components/HeroJourneyStage";
 import { MenuOverlay } from "./components/MenuOverlay";
 import { ScrollPlumbBar } from "./components/ScrollPlumbBar";
+import { CHAPTER_ITEMS } from "./data/profileContent";
 import {
   initScrollEngine,
   isDesktopStageEligible,
+  navigateToAnchor,
   prefersReducedMotion,
 } from "./lib/scrollEngine";
 
@@ -35,6 +37,26 @@ export function App() {
     const engine = initScrollEngine();
     return () => {
       engine.destroy();
+    };
+  }, []);
+
+  // Chapter deep links (the 404 page's sidings, shared links): the browser cannot scroll to a chapter React has not
+  // rendered yet, and desktop chapters I-III live inside the GSAP pin, so hand the hash over once fonts settle the
+  // layout and ScrollTrigger has re-measured.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!CHAPTER_ITEMS.some((item) => item.href === hash)) return;
+    let cancelled = false;
+    void (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          // A chapter link used in the meantime rewrites the hash itself: never pull the visitor back.
+          if (!cancelled && window.location.hash === hash) navigateToAnchor(hash, { focusTarget: false });
+        }),
+      );
+    });
+    return () => {
+      cancelled = true;
     };
   }, []);
 

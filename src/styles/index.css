@@ -5,8 +5,10 @@
 @import "@fontsource/nothing-you-could-do/400.css";
 @import "tailwindcss" source(none);
 @source "../../index.html";
+@source "../../404.html";
 @source "../";
 @import "./materials.css";
+@import "./error.css";
 
 @layer base {
   html {

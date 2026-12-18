@@ -1,0 +1,2020 @@
+/*
+ * Wrong Spur: one draftsman's yard plan shared by the 404 page, the crash fallback and the no-JS notice.
+ * A wrong address is a car shunted onto a dead-end spur; throwing switch SW-1 routes it back to the main line.
+ * Motion rule: arrival animates stroke-dashoffset / transform / opacity, the throw transitions stroke-dasharray /
+ * the lock dot / state words, so no property is ever both animated and transitioned.
+ */
+@layer components {
+  .yard-page {
+    --silk: cubic-bezier(0.22, 1, 0.36, 1);
+    --mat: cubic-bezier(0.16, 1, 0.3, 1);
+    --yard-line: rgba(33, 24, 19, 0.5);
+    --yard-hair: rgba(33, 24, 19, 0.28);
+    /* Sheet geometry shared by the header so its text lines up with the notes column and the plan's right edge */
+    --sheet-gutter: 32px;
+    --frame-inset: 20px;
+    --sheet-pad: 36px;
+    margin: 0;
+    min-height: 100svh;
+    color: var(--ink-espresso);
+  }
+
+  .yard-skip {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    z-index: 60;
+    padding: 12px 18px;
+    background-color: var(--ink-espresso);
+    color: var(--surface-rag);
+    font: 500 15px/1.2 var(--font-util);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transform: translateY(-180%);
+  }
+
+  .yard-skip:focus {
+    transform: none;
+  }
+
+  /* Header: the site's top bar, its lower edge drawn as a length of track */
+  .yard-bar {
+    position: relative;
+    height: 68px;
+    background-color: rgba(247, 241, 230, 0.64);
+    backdrop-filter: blur(4px);
+  }
+
+  .yard-bar::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 8px;
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(33, 24, 19, 0.72), rgba(33, 24, 19, 0.72)) 0 1px / 100% 1px no-repeat,
+      linear-gradient(rgba(33, 24, 19, 0.72), rgba(33, 24, 19, 0.72)) 0 6px / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, rgba(33, 24, 19, 0.42) 0 1.2px, transparent 1.2px 9px);
+  }
+
+  .yard-bar__inner {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: min(1376px, calc(100% - 2 * var(--sheet-gutter)));
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 calc(var(--frame-inset) + var(--sheet-pad) - 12px) 8px;
+    font-family: var(--font-util);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .yard-bar__left,
+  .yard-bar__nav {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .yard-bar__nav {
+    flex: none;
+  }
+
+  .yard-bar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .yard-bar__short {
+    display: none;
+  }
+
+  .yard-bar__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--ink-muted-dark);
+    white-space: nowrap;
+  }
+
+  .yard-bar__status::before {
+    content: "";
+    width: 1px;
+    height: 16px;
+    background-color: rgba(33, 24, 19, 0.3);
+  }
+
+  /* The sheet: cotton rag with a double drafting border */
+  .yard-sheet {
+    --px: 0;
+    --py: 0;
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: min(1376px, calc(100% - 2 * var(--sheet-gutter)));
+    margin: 8px auto 16px;
+    padding: var(--frame-inset);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.82) inset,
+      0 2px 6px rgba(33, 24, 19, 0.08);
+  }
+
+  /* The long drop shadow lives on its own layer so pointer polish moves it on the compositor */
+  .yard-sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 22px 48px -20px rgba(33, 24, 19, 0.24);
+    translate: calc(var(--px) * -6px) calc(var(--py) * -3px);
+  }
+
+  .yard-sheet::before {
+    content: "";
+    position: absolute;
+    inset: var(--frame-inset);
+    border: 1px solid var(--yard-line);
+    outline: 1px solid var(--yard-hair);
+    outline-offset: 5px;
+    pointer-events: none;
+  }
+
+  .yard-main {
+    display: grid;
+    grid-template-columns: 480px minmax(0, 744px);
+    column-gap: 40px;
+    justify-content: space-between;
+    align-items: start;
+    padding: 32px var(--sheet-pad) 0;
+    outline: none;
+  }
+
+  /* Notes column */
+  .yard-notes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .yard-eyebrow {
+    margin: 0;
+    font: 500 14px/1.4 var(--font-util);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-monarch-deep);
+  }
+
+  .yard-h1 {
+    margin: 20px 0 0;
+    font-size: clamp(3.35rem, 6.4vw, 6.4rem);
+    color: var(--ink-espresso);
+  }
+
+  /* Masked line rise; the mask reaches far enough below the baseline for Imbue's descenders */
+  .yard-line {
+    display: block;
+    overflow: hidden;
+    padding: 0 0.08em 0.3em 0;
+    margin: 0 -0.08em -0.3em 0;
+  }
+
+  .yard-line__in {
+    display: block;
+  }
+
+  .yard-accent {
+    font-weight: 400;
+    color: var(--accent-monarch);
+  }
+
+  .yard-lead {
+    max-width: 440px;
+    margin: 28px 0 0;
+    font-family: var(--font-serif);
+    font-variation-settings: "opsz" 24;
+    font-size: clamp(1.125rem, 1.35vw, 1.3125rem);
+    line-height: 1.64;
+    color: var(--ink-body-dark);
+    text-wrap: pretty;
+  }
+
+  .yard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .yard-go,
+  .yard-alt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 12px 24px;
+    font: 500 15px/1.2 var(--font-util);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* The primary never moves: the switch is its hover feedback, plus a terracotta rail drawn along its foot */
+  .yard-go {
+    border: 0;
+    background-color: var(--ink-espresso);
+    color: var(--surface-rag);
+    box-shadow: inset 0 0 0 var(--accent-monarch);
+    transition: box-shadow 300ms var(--silk);
+  }
+
+  .yard-go:hover,
+  .yard-go:focus-visible {
+    box-shadow: inset 0 -3px 0 var(--accent-monarch);
+  }
+
+  .yard-alt {
+    border: 1px solid rgba(33, 24, 19, 0.32);
+    background-color: var(--surface-rag);
+    color: var(--ink-espresso);
+    transition:
+      transform 300ms var(--silk),
+      background-color 300ms var(--silk);
+  }
+
+  .yard-alt:hover {
+    background-color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .yard-arrow {
+    display: inline-block;
+    transition: transform 300ms var(--silk);
+  }
+
+  .yard-alt:hover .yard-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .yard-hint {
+    margin: 16px 0 28px;
+    font: 400 14px/1.5 var(--font-util);
+    color: var(--ink-muted-dark);
+  }
+
+  /* Drafting legend: decodes the plan's symbols at the foot of the notes column */
+  .yard-legend {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    margin-top: auto;
+    padding: 12px 16px 14px;
+    border: 1px solid var(--yard-hair);
+  }
+
+  .yard-legend__title {
+    margin: 0 0 8px;
+    font: 500 14px/1.2 var(--font-util);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted-dark);
+  }
+
+  .yard-legend__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .yard-legend__list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 400 14px/1.3 var(--font-util);
+    color: var(--ink-body-dark);
+  }
+
+  .yard-legend__list svg {
+    flex: none;
+    width: 40px;
+    height: 16px;
+    fill: none;
+  }
+
+  /* The yard plan: one SVG per tier, HTML overlays pinned in plan units */
+  .yard-plan {
+    --vbw: 744;
+    --vbh: 624;
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    aspect-ratio: 744 / 624;
+    margin: 0;
+  }
+
+  .yard-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .yard-art--tall {
+    display: none;
+  }
+
+  .yard-pin {
+    --x: var(--wx);
+    --y: var(--wy);
+    position: absolute;
+    top: calc(var(--y) / var(--vbh) * 100%);
+    left: calc(var(--x) / var(--vbw) * 100%);
+    translate: var(--wax, 0%) var(--way, -50%);
+    margin: 0;
+  }
+
+  .yard-plan[data-state="lost"] [data-for="hold"],
+  .yard-plan[data-state="hold"] [data-for="lost"] {
+    display: none;
+  }
+
+  .yard-anno {
+    font: 500 14px/1 var(--font-util);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted-dark);
+    white-space: nowrap;
+  }
+
+  .yard-sw {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font: 500 14px/1.2 var(--font-util);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted-dark);
+    white-space: nowrap;
+  }
+
+  .yard-sw .yard-pair {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-style: italic;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--accent-monarch);
+  }
+
+  /* State pairs: the inactive word is visibility-hidden so assistive tech reads only the current state */
+  .yard-pair {
+    display: inline-grid;
+  }
+
+  .yard-pair > * {
+    grid-area: 1 / 1;
+    font-style: inherit;
+    font-weight: inherit;
+  }
+
+  .yard-pair__a {
+    transition:
+      opacity 160ms var(--silk),
+      visibility 0s;
+  }
+
+  .yard-pair__b {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 160ms var(--silk),
+      visibility 0s 160ms;
+  }
+
+  /* Sidings: the five chapters, real links */
+  .yard-sidings ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .yard-siding a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 11px 12px 0;
+    color: var(--ink-espresso);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .yard-siding__num {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-style: italic;
+    color: var(--accent-monarch);
+  }
+
+  .yard-siding__dot {
+    color: var(--ink-muted-dark);
+  }
+
+  .yard-siding__name {
+    font: 500 16px/1.2 var(--font-util);
+    letter-spacing: 0.02em;
+  }
+
+  /* Waybill */
+  .yard-card {
+    box-sizing: border-box;
+    width: min(360px, calc((var(--vbw) - var(--x)) / var(--vbw) * 100%));
+    padding: 12px 16px 14px;
+    border: 1px solid var(--yard-hair);
+    border-top: 2px solid var(--ink-espresso);
+    background-color: var(--surface-rag-warm);
+    box-shadow: 0 12px 26px -18px rgba(33, 24, 19, 0.4);
+    transform-origin: 50% 0;
+    rotate: calc(var(--px, 0) * 1.2deg);
+  }
+
+  .yard-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0 0 8px;
+    font: 500 14px/1.2 var(--font-util);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted-dark);
+  }
+
+  .yard-card__head > span {
+    white-space: nowrap;
+  }
+
+  .yard-card__no {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-espresso);
+  }
+
+  .yard-card__rows {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .yard-card__rows > div {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .yard-card__rows dt {
+    font: 500 14px/1.3 var(--font-util);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted-dark);
+  }
+
+  .yard-card__rows dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-variation-settings: "opsz" 24;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--ink-espresso);
+  }
+
+  .yard-card__address {
+    overflow: hidden;
+    font-family: var(--font-util);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .yard-card__route {
+    background: linear-gradient(var(--accent-monarch), var(--accent-monarch)) 0 100% / 0 1.25px no-repeat;
+    transition: background-size 360ms var(--silk);
+  }
+
+  .yard-card__strike {
+    background: linear-gradient(var(--accent-monarch), var(--accent-monarch)) 0 58% / 0 1.25px no-repeat;
+  }
+
+  /* A rubber stamp: ink multiplies into the paper rather than sitting on it */
+  .yard-stamp {
+    margin: -4px -2px 0 auto;
+    padding: 3px 7px;
+    border: 3px double var(--accent-monarch-deep);
+    font: 600 14px/1.1 var(--font-util);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-monarch-deep);
+    opacity: 0.9;
+    mix-blend-mode: multiply;
+    rotate: -3deg;
+    transition: rotate 160ms var(--silk);
+  }
+
+  .yard-hand {
+    font-family: var(--font-hand);
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--ink-muted-dark);
+    white-space: nowrap;
+    rotate: -2deg;
+  }
+
+  /* Title block: the footer, drafted as the sheet's title block */
+  .yard-title {
+    margin-top: 26px;
+  }
+
+  .yard-brass {
+    position: relative;
+    height: 2px;
+    margin: 0 var(--sheet-pad);
+    background-color: var(--accent-brass);
+    transform-origin: 0 50%;
+  }
+
+  .yard-brass i {
+    position: absolute;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    translate: 0 -50%;
+  }
+
+  .yard-brass i:first-child {
+    left: -4px;
+    background-color: var(--accent-brass);
+  }
+
+  .yard-brass i:last-child {
+    right: -4px;
+    background-color: var(--accent-monarch);
+  }
+
+  .yard-title__grid {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    min-height: 64px;
+    margin-top: 20px;
+    border-top: 1px solid var(--yard-line);
+  }
+
+  .yard-title__stamp {
+    display: grid;
+    place-items: start center;
+    padding-top: 12px;
+  }
+
+  .yard-title__stamp svg {
+    display: block;
+  }
+
+  .yard-title__dl {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.4fr 0.8fr 1.6fr;
+    margin: 0;
+  }
+
+  /* Labels hang from one line across the block, whatever their values wrap to */
+  .yard-title__dl > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 5px;
+    min-width: 0;
+    padding: 12px 16px;
+    border-left: 1px solid var(--yard-hair);
+  }
+
+  .yard-title dt {
+    font: 500 14px/1 var(--font-util);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted-dark);
+  }
+
+  .yard-title dd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    text-wrap: balance;
+    font-family: var(--font-serif);
+    font-variation-settings: "opsz" 24;
+    font-size: 16px;
+    line-height: 1.25;
+    color: var(--ink-espresso);
+  }
+
+  .yard-scalebar {
+    flex: none;
+    width: 52px;
+    height: 6px;
+    border: 1px solid var(--ink-espresso);
+    background: repeating-linear-gradient(90deg, var(--ink-espresso) 0 13px, transparent 13px 26px);
+  }
+
+  .yard-title__rev dd {
+    position: relative;
+    align-self: flex-start;
+  }
+
+  .yard-cloud {
+    position: absolute;
+    top: -5px;
+    left: -12px;
+    width: calc(100% + 24px);
+    height: calc(100% + 11px);
+    overflow: visible;
+    fill: none;
+    stroke: var(--accent-monarch);
+    stroke-width: 1.2;
+    pointer-events: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 200ms var(--silk);
+  }
+
+  /* SVG art styling: tokens override the presentation attributes the files carry for stylesheet-less fallback */
+  .yard-art .ya-rail {
+    stroke: var(--siding-ink, var(--ink-espresso));
+    stroke-opacity: 0.88;
+    stroke-dasharray: 1 2;
+    transition: stroke 240ms var(--silk);
+  }
+
+  .ya-route {
+    stroke: var(--accent-monarch);
+    stroke-dasharray: 1 2;
+  }
+
+  .ya-dim-line,
+  .ya-leader-line,
+  .ya-hand-line {
+    stroke-dasharray: 1 2;
+  }
+
+  .ya-mark {
+    font-family: var(--font-util);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    fill: var(--ink-espresso);
+    fill-opacity: 0.74;
+  }
+
+  .ya-ring {
+    fill: var(--siding-fill, var(--surface-rag));
+    stroke: var(--siding-ink, var(--ink-espresso));
+    transition:
+      fill 240ms var(--silk),
+      stroke 240ms var(--silk);
+  }
+
+  .ya-socket,
+  .ya-lockdot,
+  .ya-pulse,
+  .ya-inbound,
+  .ya-stand {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Each car turns about the midpoint between its trucks, in plan units, so it can follow the diagonal */
+  .yard-art--wide .ya-car {
+    transform-box: view-box;
+    transform-origin: 539px 444px;
+  }
+
+  .yard-art--tall .ya-car {
+    transform-box: view-box;
+    transform-origin: 225px 142px;
+  }
+
+  .ya-pulse {
+    opacity: 0;
+  }
+
+  .ya-lockdot {
+    transition: transform 360ms var(--silk);
+  }
+
+  .ya-route--spur {
+    transition: stroke-dasharray 360ms var(--silk);
+  }
+
+  .ya-route--main {
+    stroke-dasharray: 0 2;
+    transition: stroke-dasharray 360ms var(--silk);
+  }
+
+  .ya-route-head {
+    stroke: var(--accent-monarch);
+    opacity: 0;
+    transition: opacity 200ms linear;
+  }
+
+  /* Sidings light up terracotta while their chapter link is hovered or focused */
+  .yard-plan:has(.yard-siding[data-s="1"] a:is(:hover, :focus-visible)) .ya-siding[data-s="1"],
+  .yard-plan:has(.yard-siding[data-s="2"] a:is(:hover, :focus-visible)) .ya-siding[data-s="2"],
+  .yard-plan:has(.yard-siding[data-s="3"] a:is(:hover, :focus-visible)) .ya-siding[data-s="3"],
+  .yard-plan:has(.yard-siding[data-s="4"] a:is(:hover, :focus-visible)) .ya-siding[data-s="4"],
+  .yard-plan:has(.yard-siding[data-s="5"] a:is(:hover, :focus-visible)) .ya-siding[data-s="5"] {
+    --siding-ink: var(--accent-monarch);
+    --siding-fill: var(--accent-monarch);
+  }
+
+  /* The throw: hovering or focusing the primary action lines SW-1 for the main line */
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .ya-lockdot {
+    transform: translate(3.3px, 15.7px);
+    transition: transform 420ms var(--silk);
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .ya-pulse {
+    animation: yard-pulse 420ms var(--silk) 320ms;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .ya-route--spur {
+    stroke-dasharray: 0 2;
+    transition: stroke-dasharray 420ms var(--silk);
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .ya-route--main {
+    stroke-dasharray: 1 2;
+    transition: stroke-dasharray 660ms var(--silk) 120ms;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .ya-route-head {
+    opacity: 1;
+    transition: opacity 200ms linear 600ms;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .yard-pair__a {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 160ms var(--silk),
+      visibility 0s 160ms;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .yard-pair__b {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 160ms var(--silk) 40ms,
+      visibility 0s;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .yard-stamp {
+    rotate: -1.8deg;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .yard-card__route {
+    background-size: 100% 1.25px;
+    transition: background-size 460ms var(--silk) 120ms;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .yard-cloud {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 400ms var(--silk) 200ms;
+  }
+
+  /* Arrival: one drafting pass. The track inks in, then the car runs in on the main line, is switched down the
+     diagonal and bumps the buffer on the dead-end spur; its paperwork follows. Settled by 2.8s, nothing loops. */
+  .yard-eyebrow {
+    animation: yard-rise 600ms var(--silk) 0ms backwards;
+  }
+
+  .yard-line__in {
+    animation: yard-line 1050ms var(--silk) 120ms backwards;
+  }
+
+  .yard-line + .yard-line .yard-line__in {
+    animation-delay: 340ms;
+  }
+
+  .yard-lead {
+    animation: yard-rise 600ms var(--silk) 380ms backwards;
+  }
+
+  .yard-actions {
+    animation: yard-rise 600ms var(--silk) 520ms backwards;
+  }
+
+  .yard-hint {
+    animation: yard-rise 600ms var(--silk) 640ms backwards;
+  }
+
+  .ya-main .ya-rail {
+    animation: yard-draw 900ms var(--silk) 200ms backwards;
+  }
+
+  .ya-main .ya-ties {
+    animation: yard-fade 500ms linear 500ms backwards;
+  }
+
+  .ya-inbound {
+    animation: yard-pop 360ms var(--mat) 200ms backwards;
+  }
+
+  .ya-spur .ya-rail {
+    animation: yard-draw 500ms var(--silk) 600ms backwards;
+  }
+
+  .ya-spur .ya-ties {
+    animation: yard-fade 400ms linear 800ms backwards;
+  }
+
+  .ya-spur .ya-stop {
+    animation: yard-fade 300ms linear 900ms backwards;
+  }
+
+  .ya-stand {
+    animation: yard-grow 360ms var(--mat) 700ms backwards;
+  }
+
+  .ya-lead .ya-rail {
+    animation: yard-draw 600ms var(--silk) 900ms backwards;
+  }
+
+  .ya-lead .ya-ties {
+    animation: yard-fade 400ms linear 1100ms backwards;
+  }
+
+  .ya-siding[data-s="2"],
+  .yard-siding[data-s="2"] {
+    --i: 1;
+  }
+
+  .ya-siding[data-s="3"],
+  .yard-siding[data-s="3"] {
+    --i: 2;
+  }
+
+  .ya-siding[data-s="4"],
+  .yard-siding[data-s="4"] {
+    --i: 3;
+  }
+
+  .ya-siding[data-s="5"],
+  .yard-siding[data-s="5"] {
+    --i: 4;
+  }
+
+  .ya-siding .ya-rail {
+    animation: yard-draw 600ms var(--silk) calc(990ms + var(--i, 0) * 90ms) backwards;
+  }
+
+  .ya-siding .ya-ties,
+  .ya-siding .ya-stop {
+    animation: yard-fade 400ms linear calc(1190ms + var(--i, 0) * 90ms) backwards;
+  }
+
+  .ya-siding .ya-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: yard-pop 360ms var(--mat) calc(1290ms + var(--i, 0) * 90ms) backwards;
+  }
+
+  .yard-siding {
+    animation: yard-fade 500ms linear calc(1200ms + var(--i, 0) * 90ms) backwards;
+  }
+
+  .ya-route--common {
+    animation: yard-draw 300ms linear 600ms backwards;
+  }
+
+  .ya-route--spur {
+    animation: yard-draw 600ms var(--silk) 900ms backwards;
+  }
+
+  .yard-art--wide .ya-car {
+    animation: yard-car-in 950ms linear 1000ms backwards;
+  }
+
+  .yard-art--tall .ya-car {
+    animation: yard-car-in-tall 950ms linear 1000ms backwards;
+  }
+
+  /* Two classes, so this outranks the generic .yard-anno fade further down */
+  .ya-dim,
+  .yard-anno.yard-anno--holds {
+    animation: yard-fade 400ms linear 1950ms backwards;
+  }
+
+  .ya-dim-line {
+    animation: yard-draw 450ms var(--silk) 1950ms backwards;
+  }
+
+  .ya-leader-line {
+    animation: yard-draw 160ms linear 2000ms backwards;
+  }
+
+  .ya-leader circle {
+    animation: yard-fade 120ms linear 2120ms backwards;
+  }
+
+  .yard-card {
+    animation:
+      yard-fade 220ms linear 2080ms backwards,
+      yard-swing 700ms var(--mat) 2080ms backwards;
+  }
+
+  .yard-anno,
+  .yard-sw {
+    animation: yard-fade 500ms linear 1300ms backwards;
+  }
+
+  .yard-brass {
+    animation: yard-rule 700ms var(--silk) 1200ms backwards;
+  }
+
+  .yard-title__grid,
+  .yard-legend__title {
+    animation: yard-fade 300ms linear 1300ms backwards;
+  }
+
+  .yard-title__dl > div,
+  .yard-legend__list li {
+    animation: yard-fade 300ms linear calc(1360ms + var(--n, 0) * 60ms) backwards;
+  }
+
+  .yard-title__dl > div:nth-child(2),
+  .yard-legend__list li:nth-child(2) {
+    --n: 1;
+  }
+
+  .yard-title__dl > div:nth-child(3),
+  .yard-legend__list li:nth-child(3) {
+    --n: 2;
+  }
+
+  .yard-title__dl > div:nth-child(4),
+  .yard-legend__list li:nth-child(4) {
+    --n: 3;
+  }
+
+  .yard-title__dl > div:nth-child(5),
+  .yard-legend__list li:nth-child(5) {
+    --n: 4;
+  }
+
+  .yard-legend__list li:nth-child(6) {
+    --n: 5;
+  }
+
+  .yard-legend {
+    animation: yard-fade 300ms linear 1240ms backwards;
+  }
+
+  .yard-hand {
+    animation: yard-reveal 700ms var(--silk) 2000ms backwards;
+  }
+
+  .ya-hand-line {
+    animation: yard-draw 420ms var(--silk) 2200ms backwards;
+  }
+
+  .ya-hand-head {
+    animation: yard-fade 160ms linear 2560ms backwards;
+  }
+
+  /* Departure: the car's paperwork clears, it backs off the spur, climbs through the switch and leaves on the main */
+  .yard-sheet[data-depart] :is(.ya-leader, .ya-dim, .yard-anno--holds) {
+    animation: yard-out 160ms linear both;
+  }
+
+  .yard-sheet[data-depart] .yard-art--wide .ya-car {
+    animation: yard-car-out 900ms linear both;
+  }
+
+  .yard-sheet[data-depart] .yard-art--tall .ya-car {
+    animation: yard-car-out-tall 900ms linear both;
+  }
+
+  /* The waybill is amended as the car leaves: its buffer-stop entry is struck through in red pencil */
+  .yard-sheet[data-depart] .yard-card__strike {
+    background-size: 100% 1.25px;
+    transition: background-size 280ms var(--silk) 200ms;
+  }
+
+  /* Then the sheet is drawn off the table the way the car went: rightward on the wide plan, down on the tall one */
+  .yard-sheet[data-depart] {
+    animation:
+      yard-lift 360ms var(--silk) 600ms both,
+      yard-wipe-x 360ms cubic-bezier(0.4, 0, 0.6, 1) 600ms both;
+  }
+
+  /* Hold state (crash fallback): the page's car waits on the main line in front of a stop block */
+  .yard-crash {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .yard-crash::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Wrappers around injected shared markup stay out of the layout */
+  .yard-slot {
+    display: contents;
+  }
+
+  .yard-plan[data-state="hold"] .ya-car {
+    --hold-from: -400px;
+    --hold-out: 520px;
+    translate: -237px -72px;
+    transition: translate 420ms var(--silk);
+    animation: yard-car-hold-in 800ms linear 1000ms backwards;
+  }
+
+  .yard-plan[data-state="hold"] .yard-art--tall .ya-car {
+    --hold-from: -300px;
+    --hold-out: 600px;
+    translate: -189px 73px;
+    rotate: 90deg;
+  }
+
+  .ya-block {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      translate 260ms var(--silk),
+      opacity 260ms linear;
+    animation: yard-pop 360ms var(--mat) 900ms backwards;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .ya-block {
+    translate: 0 -24px;
+    opacity: 0;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .yard-art--tall .ya-block {
+    translate: 24px 0;
+  }
+
+  .yard-plan[data-state="hold"] .ya-leader {
+    transition: translate 420ms var(--silk);
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .yard-plan[data-state="hold"] .ya-car {
+    translate: -209px -72px;
+    transition: translate 700ms var(--silk) 160ms;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .yard-plan[data-state="hold"] .ya-leader {
+    translate: 28px 0;
+    transition: translate 700ms var(--silk) 160ms;
+  }
+
+  /* The hold order's clock number has four digits; set it a size down so it sits inside the car's ribs */
+  .yard-plan[data-state="hold"] .ya-mark {
+    font-size: 14px;
+    letter-spacing: 1.2px;
+  }
+
+  .yard-sheet:is([data-thrown], :has(.yard-go:is(:hover, :focus-visible))) .yard-plan[data-state="hold"] .yard-art--tall .ya-car {
+    translate: -189px 101px;
+  }
+
+  .yard-sheet[data-depart] .yard-plan[data-state="hold"] .ya-car {
+    animation: yard-car-hold-out 650ms ease-in 150ms both;
+  }
+
+  /* No-JS notice: the same sheet with the yard strip in its "signals dark" state. One column reads copy, strip,
+     notice; from 1100px the notice sits beside the copy and the strip runs the width of the sheet. */
+  .yard-notice .yard-bar__inner,
+  .yard-notice .yard-sheet {
+    width: min(860px, calc(100% - 2 * var(--sheet-gutter)));
+  }
+
+  .yard-notice__main {
+    display: flex;
+    flex-direction: column;
+    padding: 32px var(--sheet-pad) 0;
+  }
+
+  .yard-notice__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .yard-notice__line {
+    margin: 18px 0 0;
+    text-wrap: balance;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-style: italic;
+    color: var(--ink-body-dark);
+  }
+
+  .yard-strip {
+    display: block;
+    order: 1;
+    width: 100%;
+    height: auto;
+    margin-top: 36px;
+  }
+
+  .yard-strip--wide {
+    display: none;
+  }
+
+  /* The track runs edge to edge inside the frame, as it does on the 500 page */
+  .yard-notice .yard-strip {
+    width: calc(100% + 2 * var(--sheet-pad));
+    margin-inline: calc(-1 * var(--sheet-pad));
+  }
+
+  .yard-notice .yard-card {
+    position: relative;
+    order: 2;
+    width: auto;
+    max-width: 440px;
+    margin-top: 24px;
+    rotate: none;
+  }
+
+  /* The strip's parts: an unlit lamp in socket A, the main line blocked, no route lined */
+  .yard-strip .ys-rail {
+    stroke-dasharray: 1 2;
+  }
+
+  .ys-stand,
+  .ys-block {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .ys-lockdot {
+    opacity: 0.42;
+    transition:
+      transform 360ms var(--silk),
+      opacity 360ms var(--silk);
+  }
+
+  .ys-block {
+    transition:
+      translate 260ms var(--silk),
+      opacity 260ms linear;
+  }
+
+  .ys-route {
+    stroke: var(--accent-monarch);
+    stroke-dasharray: 0 2;
+    transition: stroke-dasharray 360ms var(--silk);
+  }
+
+  .ys-route-head {
+    stroke: var(--accent-monarch);
+    opacity: 0;
+    transition: opacity 200ms linear;
+  }
+
+  /* The throw, previewed on the primary: the lamp lights and swings to socket B, the block lifts, the main is lined */
+  .yard-sheet:has(.yard-go:is(:hover, :focus-visible)) .ys-lockdot {
+    transform: translate(3.3px, 15.7px);
+    opacity: 1;
+    transition:
+      transform 420ms var(--silk),
+      opacity 200ms linear;
+  }
+
+  .yard-sheet:has(.yard-go:is(:hover, :focus-visible)) .ys-block {
+    translate: 0 -22px;
+    opacity: 0;
+  }
+
+  .yard-sheet:has(.yard-go:is(:hover, :focus-visible)) .ys-route {
+    stroke-dasharray: 1 2;
+    transition: stroke-dasharray 760ms var(--silk) 160ms;
+  }
+
+  .yard-sheet:has(.yard-go:is(:hover, :focus-visible)) .ys-route-head {
+    opacity: 1;
+    transition: opacity 200ms linear 820ms;
+  }
+
+  /* Arrival: the same drafting pass as the plan, shorter */
+  .yard-notice__line {
+    animation: yard-rise 600ms var(--silk) 450ms backwards;
+  }
+
+  .yard-strip .ys-rail {
+    animation: yard-draw 900ms var(--silk) 300ms backwards;
+  }
+
+  .yard-strip .ys-ties {
+    animation: yard-fade 500ms linear 600ms backwards;
+  }
+
+  .yard-strip .ys-stand {
+    animation: yard-grow 360ms var(--mat) 800ms backwards;
+  }
+
+  .yard-strip .ys-block {
+    animation: yard-pop 360ms var(--mat) 1000ms backwards;
+  }
+
+  .yard-strip .ys-ghost {
+    animation: yard-fade 600ms linear 1100ms backwards;
+  }
+
+  .yard-strip .ys-ghost-stops {
+    animation: yard-fade 600ms linear 1250ms backwards;
+  }
+
+  .yard-notice .yard-card {
+    animation-delay: 1150ms;
+  }
+
+  /* The hit area reaches 44px tall while the negative margins keep the row's line height as drawn */
+  .yard-card__rows a {
+    display: inline-block;
+    padding-block: 13px;
+    margin-block: -13px;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(166, 64, 40, 0.55);
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .yard-title__dl--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1100px) {
+    .yard-notice .yard-bar__inner,
+    .yard-notice .yard-sheet {
+      width: min(1120px, calc(100% - 2 * var(--sheet-gutter)));
+    }
+
+    /* The headline runs the width of the sheet on one line; the notice sits beside the copy below it */
+    .yard-notice__main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      column-gap: 56px;
+    }
+
+    .yard-notice__copy {
+      display: contents;
+    }
+
+    .yard-notice__copy > * {
+      grid-column: 1;
+    }
+
+    .yard-notice__copy > :is(.yard-eyebrow, .yard-h1) {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .yard-notice .yard-h1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 0.24em;
+    }
+
+    .yard-notice .yard-card {
+      grid-area: 3 / 2 / span 3;
+      align-self: center;
+      max-width: none;
+      margin: 0;
+      rotate: -0.6deg;
+    }
+
+    .yard-notice .yard-strip {
+      grid-column: 1 / -1;
+    }
+
+    .yard-notice .yard-strip--narrow {
+      display: none;
+    }
+
+    .yard-notice .yard-strip--wide {
+      display: block;
+    }
+  }
+
+  @media (max-width: 1439px) {
+    .yard-main {
+      grid-template-columns: 400px minmax(0, 744px);
+    }
+  }
+
+  /* Short desktop screens (1366x768, 1280x800, 1536x864): tighten the chrome and size the plan by height so the
+     whole sheet, title block included, fits the first screen */
+  @media (min-width: 1280px) and (max-height: 899px) {
+    .yard-bar {
+      height: 58px;
+    }
+
+    .yard-sheet {
+      margin: 6px auto 8px;
+    }
+
+    .yard-main {
+      padding-top: 22px;
+    }
+
+    .yard-h1 {
+      margin-top: 14px;
+      font-size: clamp(3.35rem, min(6.4vw, 10.5svh), 6.4rem);
+    }
+
+    .yard-lead {
+      margin-top: 18px;
+      font-size: 1.0625rem;
+      line-height: 1.56;
+    }
+
+    .yard-actions {
+      margin-top: 22px;
+    }
+
+    .yard-hint {
+      margin-bottom: 14px;
+    }
+
+    .yard-legend__list {
+      gap: 4px 18px;
+    }
+
+    .yard-plan {
+      max-width: calc((100svh - 220px) * 744 / 624);
+    }
+
+    .yard-title {
+      margin-top: 14px;
+    }
+
+    .yard-title__grid {
+      min-height: 52px;
+      margin-top: 12px;
+    }
+
+    .yard-title__dl > div {
+      padding: 8px 16px;
+    }
+
+    .yard-title__stamp {
+      padding-top: 6px;
+    }
+  }
+
+  /* Tier M and S: the tall plan, main line running down the page */
+  @media (max-width: 1279px) {
+    .yard-main {
+      grid-template-columns: minmax(0, 1fr) 334px;
+    }
+
+    .yard-h1 {
+      font-size: clamp(3.35rem, 8vw, 6.4rem);
+    }
+
+    .yard-plan {
+      --vbw: 334;
+      --vbh: 780;
+      aspect-ratio: 334 / 780;
+    }
+
+    .yard-art--wide {
+      display: none;
+    }
+
+    .yard-art--tall {
+      display: block;
+    }
+
+    .yard-pin {
+      --x: var(--tx);
+      --y: var(--ty);
+      translate: var(--tax, 0%) var(--tay, -50%);
+    }
+
+    .yard-anno--inbound {
+      display: none;
+    }
+
+    .yard-hand {
+      font-size: 22px;
+    }
+
+    .yard-hand__br {
+      display: none;
+    }
+
+    /* The hold note is longer than the lost one, so it keeps its two lines on the narrow plan */
+    .yard-hand [data-for="hold"] .yard-hand__br {
+      display: inline;
+    }
+
+    .yard-siding a {
+      white-space: normal;
+    }
+
+    .yard-sidings .yard-siding {
+      max-width: calc((334 - var(--tx)) / 334 * 100%);
+    }
+
+    .yard-sheet[data-depart] {
+      animation-name: yard-lift, yard-wipe-y;
+    }
+  }
+
+  /* Tier M: the five title cells take two rows, so no value has to wrap */
+  @media (min-width: 900px) and (max-width: 1279px) {
+    .yard-title__dl:not(.yard-title__dl--3) {
+      grid-template-columns: 1.3fr 1fr 1.3fr;
+    }
+
+    .yard-title__dl:not(.yard-title__dl--3) > div:nth-child(n + 4) {
+      border-top: 1px solid var(--yard-hair);
+    }
+
+    .yard-title__dl:not(.yard-title__dl--3) > div:nth-child(5) {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .yard-bar__status {
+      display: none;
+    }
+
+    .yard-main {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 36px;
+    }
+
+    .yard-plan {
+      justify-self: center;
+      width: min(100%, 334px);
+    }
+
+    .yard-legend {
+      display: none;
+    }
+
+    .yard-title__grid {
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .yard-title__dl {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .yard-title__dl > div {
+      border-bottom: 1px solid var(--yard-hair);
+    }
+
+    .yard-title__stamp {
+      padding-top: 8px;
+    }
+
+    .yard-title__dl:not(.yard-title__dl--3) > div:nth-child(2) {
+      grid-area: 2 / 1;
+    }
+
+    .yard-title__dl:not(.yard-title__dl--3) > div:nth-child(4) {
+      grid-area: 2 / 2;
+    }
+
+    .yard-title__dl:not(.yard-title__dl--3) > div:is(:nth-child(1), :nth-child(3), :nth-child(5)) {
+      grid-column: 1 / -1;
+    }
+
+    .yard-title__dl--3 > div:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 719px) {
+    .yard-page {
+      --sheet-gutter: 12px;
+      --frame-inset: 8px;
+      --sheet-pad: 14px;
+    }
+
+    .yard-bar__inner {
+      font-size: 14px;
+    }
+
+    .yard-bar a {
+      padding: 0 8px;
+    }
+
+    .yard-bar__inner {
+      padding: 0 calc(var(--frame-inset) + var(--sheet-pad) - 8px) 8px;
+    }
+
+    /* The place name gives way before the actions do */
+    .yard-bar__left {
+      flex: 1 1 0;
+    }
+
+    .yard-bar .yard-bar__home {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 44px;
+    }
+
+    .yard-sheet::before {
+      outline-offset: 3px;
+    }
+
+    .yard-main {
+      padding-top: 22px;
+      row-gap: 28px;
+    }
+
+    .yard-h1 {
+      margin-top: 14px;
+    }
+
+    .yard-lead {
+      margin-top: 18px;
+    }
+
+    .yard-lead__more {
+      display: none;
+    }
+
+    .yard-notice .yard-card__rows {
+      gap: 8px;
+    }
+
+    .yard-notice .yard-card__rows > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .yard-actions {
+      flex-direction: column;
+      align-self: stretch;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .yard-go,
+    .yard-alt {
+      width: 100%;
+    }
+
+    .yard-title__grid {
+      grid-template-columns: 48px minmax(0, 1fr);
+    }
+
+    .yard-title__dl > div {
+      padding: 8px 10px;
+    }
+
+    .yard-title dd {
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 419px) {
+    .yard-bar__long {
+      display: none;
+    }
+
+    .yard-bar__short {
+      display: inline;
+    }
+  }
+
+  /* Narrow phones: the waybill tightens so it stays between the spur and the ladder */
+  @media (max-width: 379px) {
+    .yard-card {
+      padding: 10px;
+    }
+
+    .yard-card__rows > div {
+      grid-template-columns: 76px minmax(0, 1fr);
+    }
+
+    .yard-card__rows dd {
+      font-size: 15px;
+    }
+
+    .yard-siding__name {
+      font-size: 15px;
+    }
+
+    .yard-hand__br {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .yard-card__no,
+    .yard-card[data-for="lost"] .yard-card__rows > .yard-card__held {
+      display: none;
+    }
+
+    .yard-title__dl:not(.yard-title__dl--3) > div:is(:nth-child(2), :nth-child(4)) {
+      grid-area: auto / 1 / auto / -1;
+    }
+
+    /* The waybill rides up the leader so it clears the first siding; it beats the pin's inline position */
+    .yard-card[data-for="lost"] {
+      --ty: 178 !important;
+    }
+
+    .yard-siding a {
+      gap: 0.35em;
+      padding-inline: 6px;
+      white-space: nowrap;
+    }
+
+    .yard-siding__name {
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    .yard-siding__num {
+      font-size: 17px;
+    }
+  }
+
+  /* The hint names hover and focus, so it shows only where a fine pointer can hover */
+  @media not all and (hover: hover) and (pointer: fine) {
+    .yard-hint {
+      display: none;
+    }
+  }
+}
+
+@keyframes yard-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes yard-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes yard-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes yard-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes yard-line {
+  from {
+    transform: translateY(140%);
+  }
+}
+
+@keyframes yard-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes yard-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes yard-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes yard-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes yard-swing {
+  0% {
+    rotate: -3deg;
+  }
+  40% {
+    rotate: 1.4deg;
+  }
+  70% {
+    rotate: -0.6deg;
+  }
+}
+
+@keyframes yard-pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* Car motion for both plans, generated from one model: the two trucks follow the track and the body is the chord
+   between them, so the car turns onto the 45 degree diagonal and straightens out again. Speeds match at every join:
+   in at constant speed through the turnout, then a brake into the buffer; out with a pull-off, back through the
+   turnout, a stop and a short wait clear of SW-1, then a run-out along the main. The car fades at the plan edge.
+   Generated by scripts/yard-car-keyframes.mjs: edit the model there, not the numbers here. */
+@keyframes yard-car-in {
+  0% { transform: translate(-614px, -72px) rotate(0deg); opacity: 0; }
+  1.48% { transform: translate(-599.1px, -72px) rotate(0deg); }
+  2.96% { transform: translate(-584.3px, -72px) rotate(0deg); }
+  4.44% { transform: translate(-569.4px, -72px) rotate(0deg); }
+  5.92% { transform: translate(-554.5px, -72px) rotate(0deg); }
+  7% { opacity: 1; }
+  7.41% { transform: translate(-539.6px, -72px) rotate(0deg); }
+  8.89% { transform: translate(-524.8px, -72px) rotate(0deg); }
+  10.37% { transform: translate(-509.9px, -72px) rotate(0deg); }
+  11.85% { transform: translate(-495px, -72px) rotate(0deg); }
+  13.33% { transform: translate(-480.1px, -72px) rotate(0deg); }
+  14.81% { transform: translate(-465.3px, -72px) rotate(0deg); }
+  16.29% { transform: translate(-450.4px, -72px) rotate(0deg); }
+  17.77% { transform: translate(-435.5px, -72px) rotate(0deg); }
+  19.25% { transform: translate(-422.6px, -67.3px) rotate(6.3deg); }
+  20.74% { transform: translate(-409.9px, -62px) rotate(13.7deg); }
+  22.22% { transform: translate(-397.2px, -56.8px) rotate(21.5deg); }
+  23.7% { transform: translate(-384.5px, -51.5px) rotate(29.3deg); }
+  25.18% { transform: translate(-371.8px, -46.2px) rotate(36.9deg); }
+  26.66% { transform: translate(-359.1px, -41px) rotate(44deg); }
+  28.14% { transform: translate(-348.2px, -31.6px) rotate(44.7deg); }
+  29.62% { transform: translate(-335.5px, -26.3px) rotate(37.6deg); }
+  31.1% { transform: translate(-322.8px, -21px) rotate(30.1deg); }
+  32.59% { transform: translate(-310.1px, -15.8px) rotate(22.3deg); }
+  34.07% { transform: translate(-297.4px, -10.5px) rotate(14.5deg); }
+  35.55% { transform: translate(-284.7px, -5.3px) rotate(7deg); }
+  37.03% { transform: translate(-272px, 0px) rotate(0deg); animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); }
+  92% { transform: translate(4px, 0px) rotate(0deg); animation-timing-function: ease-in-out; }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+@keyframes yard-car-in-tall {
+  0% { transform: translate(-189px, -242px) rotate(90deg); opacity: 0; }
+  2.96% { transform: translate(-189px, -226.9px) rotate(90deg); }
+  5.92% { transform: translate(-189px, -211.8px) rotate(90deg); }
+  7% { opacity: 1; }
+  8.88% { transform: translate(-189px, -196.7px) rotate(90deg); }
+  11.84% { transform: translate(-189px, -181.7px) rotate(90deg); }
+  14.8% { transform: translate(-189px, -166.6px) rotate(90deg); }
+  17.76% { transform: translate(-189px, -151.5px) rotate(90deg); }
+  20.72% { transform: translate(-189px, -136.4px) rotate(90deg); }
+  23.68% { transform: translate(-189px, -121.3px) rotate(90deg); }
+  26.65% { transform: translate(-185.2px, -107.8px) rotate(85deg); }
+  29.61% { transform: translate(-179.9px, -94.9px) rotate(77.5deg); }
+  32.57% { transform: translate(-174.5px, -82px) rotate(69.6deg); }
+  35.53% { transform: translate(-169.2px, -69.2px) rotate(61.7deg); }
+  38.49% { transform: translate(-163.9px, -56.3px) rotate(54deg); }
+  41.45% { transform: translate(-158.5px, -43.4px) rotate(46.7deg); }
+  44.41% { transform: translate(-149.2px, -32.2px) rotate(45deg); }
+  47.37% { transform: translate(-136.4px, -26.7px) rotate(38.1deg); }
+  50.33% { transform: translate(-123.5px, -21.3px) rotate(30.5deg); }
+  53.29% { transform: translate(-110.6px, -16px) rotate(22.6deg); }
+  56.25% { transform: translate(-97.8px, -10.7px) rotate(14.7deg); }
+  59.21% { transform: translate(-84.9px, -5.3px) rotate(7.1deg); }
+  62.17% { transform: translate(-72px, 0px) rotate(0deg); animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); }
+  92% { transform: translate(4px, 0px) rotate(0deg); animation-timing-function: ease-in-out; }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+@keyframes yard-car-hold-in {
+  0% {
+    transform: translateX(var(--hold-from, -400px));
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+  }
+  90% {
+    transform: translateX(5px);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes yard-car-hold-out {
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(var(--hold-out, 520px));
+    opacity: 0;
+  }
+}
+
+@keyframes yard-car-out {
+  0% { transform: translate(0px, 0px) rotate(0deg); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  34.4% { transform: translate(-272px, 0px) rotate(0deg); }
+  35.33% { transform: translate(-284.6px, -5.2px) rotate(6.9deg); }
+  36.27% { transform: translate(-297.2px, -10.4px) rotate(14.4deg); }
+  37.2% { transform: translate(-309.8px, -15.7px) rotate(22.1deg); }
+  38.13% { transform: translate(-322.4px, -20.9px) rotate(29.9deg); }
+  39.07% { transform: translate(-335px, -26.1px) rotate(37.3deg); }
+  40% { transform: translate(-347.6px, -31.3px) rotate(44.3deg); }
+  40.93% { transform: translate(-358.4px, -40.7px) rotate(44.3deg); }
+  41.87% { transform: translate(-371px, -45.9px) rotate(37.3deg); }
+  42.8% { transform: translate(-383.6px, -51.1px) rotate(29.9deg); }
+  43.73% { transform: translate(-396.2px, -56.3px) rotate(22.1deg); }
+  44.66% { transform: translate(-408.8px, -61.6px) rotate(14.4deg); }
+  45.6% { transform: translate(-421.4px, -66.8px) rotate(6.9deg); }
+  46.53% { transform: translate(-434px, -72px) rotate(0deg); animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); }
+  52.22% { transform: translate(-479px, -72px) rotate(0deg); }
+  63.33% { transform: translate(-479px, -72px) rotate(0deg); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  90% { opacity: 1; }
+  100% { transform: translate(285px, -72px) rotate(0deg); opacity: 0; }
+}
+
+@keyframes yard-car-out-tall {
+  0% { transform: translate(0px, 0px) rotate(0deg); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  21.75% { transform: translate(-72px, 0px) rotate(0deg); }
+  23.97% { transform: translate(-84.6px, -5.2px) rotate(6.9deg); }
+  26.2% { transform: translate(-97.2px, -10.4px) rotate(14.4deg); }
+  28.43% { transform: translate(-109.8px, -15.7px) rotate(22.1deg); }
+  30.66% { transform: translate(-122.4px, -20.9px) rotate(29.9deg); }
+  32.89% { transform: translate(-135px, -26.1px) rotate(37.3deg); }
+  35.11% { transform: translate(-147.6px, -31.3px) rotate(44.3deg); }
+  37.34% { transform: translate(-157.7px, -41.4px) rotate(45.7deg); }
+  39.57% { transform: translate(-162.9px, -54px) rotate(52.7deg); }
+  41.8% { transform: translate(-168.1px, -66.6px) rotate(60.1deg); }
+  44.03% { transform: translate(-173.3px, -79.2px) rotate(67.9deg); }
+  46.26% { transform: translate(-178.6px, -91.8px) rotate(75.6deg); }
+  48.48% { transform: translate(-183.8px, -104.4px) rotate(83.1deg); }
+  50.71% { transform: translate(-189px, -117px) rotate(90deg); animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); }
+  52.22% { transform: translate(-189px, -122px) rotate(90deg); }
+  63.33% { transform: translate(-189px, -122px) rotate(90deg); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  90% { opacity: 1; }
+  100% { transform: translate(-189px, 700px) rotate(90deg); opacity: 0; }
+}
+
+@keyframes yard-lift {
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+/* Negative insets keep the frame's outline and the sheet's long shadow inside the clip until the edge reaches them */
+@keyframes yard-wipe-x {
+  from {
+    clip-path: inset(-60px);
+  }
+  to {
+    clip-path: inset(-60px -60px -60px calc(100% + 60px));
+  }
+}
+
+@keyframes yard-wipe-y {
+  from {
+    clip-path: inset(-60px);
+  }
+  to {
+    clip-path: inset(calc(100% + 60px) -60px -60px -60px);
+  }
+}
+
+/* The crash fallback moves focus to its heading so screen readers announce it; a heading is not a control, so no
+   ring. Unlayered, because the site's global :focus-visible rule is unlayered too. */
+.yard-h1[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yard-page *,
+  .yard-page *::before,
+  .yard-page *::after {
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .yard-art,
+  .yard-art * {
+    stroke: CanvasText !important;
+  }
+
+  .yard-art .ya-stop,
+  .yard-art .ya-tack,
+  .yard-art .ya-mark,
+  .yard-art .ya-stand > rect:first-of-type {
+    fill: CanvasText !important;
+  }
+
+  /* The switch glyphs and lock dot sit on the tile, so they take the opposite colour */
+  .yard-art .ya-stand > g {
+    fill: Canvas !important;
+  }
+
+  .yard-art .ya-socket {
+    stroke: Canvas !important;
+  }
+
+  .yard-art .ya-lockdot {
+    fill: Highlight !important;
+    stroke: none !important;
+  }
+
+  .yard-art .ya-car rect {
+    fill: Canvas !important;
+  }
+
+  .yard-strip,
+  .yard-strip * {
+    stroke: CanvasText !important;
+  }
+
+  .yard-strip .ys-block path,
+  .yard-strip .ys-ghost-stops,
+  .yard-strip .ys-stand > rect:first-of-type {
+    fill: CanvasText !important;
+  }
+
+  .yard-strip .ys-stand > g {
+    fill: Canvas !important;
+  }
+
+  .yard-strip .ys-socket {
+    stroke: Canvas !important;
+  }
+
+  .yard-strip .ys-lockdot {
+    fill: Highlight !important;
+    stroke: none !important;
+  }
+
+  .yard-art .ya-route,
+  .yard-art .ya-route-head,
+  .yard-strip .ys-route,
+  .yard-strip .ys-route-head,
+  .yard-legend__list li:first-child path {
+    stroke: Highlight !important;
+  }
+
+  /* Multiply would turn the forced text colour black on a dark theme */
+  .yard-stamp {
+    mix-blend-mode: normal;
+  }
+
+  .yard-go,
+  .yard-alt {
+    border: 1px solid ButtonText;
+  }
+}

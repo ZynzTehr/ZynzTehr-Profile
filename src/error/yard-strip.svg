@@ -1,0 +1,60 @@
+<svg class="yard-strip yard-strip--narrow" viewBox="0 12 640 96" aria-hidden="true" focusable="false" fill="none" stroke="#211813" stroke-width="1.4" stroke-linecap="butt">
+  <path class="ys-ties" d="M0 88H640" stroke-width="20" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+  <path class="ys-rail" pathLength="1" d="M0 82H640" stroke-opacity=".88" />
+  <path class="ys-rail" pathLength="1" d="M0 94H640" stroke-opacity=".88" />
+  <path class="ys-ghost" d="M260 88L290 58H326M332 88L362 58H398M404 88L434 58H470M476 88L506 58H542M548 88L578 58H614" stroke-dasharray="5 4" stroke-opacity=".55" />
+  <g class="ys-ghost-stops" fill="#211813" fill-opacity=".45" stroke="none">
+    <path transform="translate(330 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <path transform="translate(402 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <path transform="translate(474 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <path transform="translate(546 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <path transform="translate(618 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+  </g>
+  <path class="ys-route" pathLength="1" d="M62 88H624" stroke="#a64028" stroke-width="1.8" stroke-dasharray="0 2" />
+  <path class="ys-route-head" d="M614 81L626 88L614 95" stroke="#a64028" stroke-width="1.8" stroke-linejoin="miter" opacity="0" />
+  <g class="ys-block">
+    <path fill="#211813" stroke="none" transform="translate(210 88) rotate(90) scale(2.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+  </g>
+  <g class="ys-stand">
+    <path d="M62 68V82" />
+    <rect x="40" y="24" width="44" height="44" rx="8.1" fill="#211813" stroke="none" />
+    <rect x="40.7" y="24.7" width="42.6" height="42.6" rx="7.5" stroke="#3A2D25" stroke-opacity=".55" stroke-width="1" />
+    <g transform="translate(40 24) scale(1.375)" fill="#F7F1E6" stroke="none">
+      <path d="M6.5 8.5H19.5V11.3L11.2 20.7H18.5V23.5H6.5V20.7L14.8 11.3H6.5V8.5Z" />
+      <path d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    </g>
+    <circle class="ys-socket" cx="73.3" cy="37.5" r="3.2" stroke="#F7F1E6" stroke-opacity=".5" stroke-width=".9" />
+    <circle class="ys-socket" cx="76.6" cy="53.2" r="3.2" stroke="#F7F1E6" stroke-opacity=".5" stroke-width=".9" />
+    <circle class="ys-lockdot" cx="73.3" cy="37.5" r="3.2" fill="#FFB000" stroke="none" />
+  </g>
+</svg>
+<svg class="yard-strip yard-strip--wide" viewBox="0 12 960 96" aria-hidden="true" focusable="false" fill="none" stroke="#211813" stroke-width="1.4" stroke-linecap="butt">
+  <path class="ys-ties" d="M0 88H960" stroke-width="20" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+  <path class="ys-rail" pathLength="1" d="M0 82H960" stroke-opacity=".88" />
+  <path class="ys-rail" pathLength="1" d="M0 94H960" stroke-opacity=".88" />
+  <path class="ys-ghost" d="M300 88L330 58H396M428 88L458 58H524M556 88L586 58H652M684 88L714 58H780M812 88L842 58H908" stroke-dasharray="5 4" stroke-opacity=".55" />
+  <g class="ys-ghost-stops" fill="#211813" fill-opacity=".45" stroke="none">
+    <path transform="translate(400 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <path transform="translate(528 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <path transform="translate(656 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <path transform="translate(784 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <path transform="translate(912 58) rotate(90) scale(1.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+  </g>
+  <path class="ys-route" pathLength="1" d="M62 88H944" stroke="#a64028" stroke-width="1.8" stroke-dasharray="0 2" />
+  <path class="ys-route-head" d="M934 81L946 88L934 95" stroke="#a64028" stroke-width="1.8" stroke-linejoin="miter" opacity="0" />
+  <g class="ys-block">
+    <path fill="#211813" stroke="none" transform="translate(210 88) rotate(90) scale(2.2) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+  </g>
+  <g class="ys-stand">
+    <path d="M62 68V82" />
+    <rect x="40" y="24" width="44" height="44" rx="8.1" fill="#211813" stroke="none" />
+    <rect x="40.7" y="24.7" width="42.6" height="42.6" rx="7.5" stroke="#3A2D25" stroke-opacity=".55" stroke-width="1" />
+    <g transform="translate(40 24) scale(1.375)" fill="#F7F1E6" stroke="none">
+      <path d="M6.5 8.5H19.5V11.3L11.2 20.7H18.5V23.5H6.5V20.7L14.8 11.3H6.5V8.5Z" />
+      <path d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    </g>
+    <circle class="ys-socket" cx="73.3" cy="37.5" r="3.2" stroke="#F7F1E6" stroke-opacity=".5" stroke-width=".9" />
+    <circle class="ys-socket" cx="76.6" cy="53.2" r="3.2" stroke="#F7F1E6" stroke-opacity=".5" stroke-width=".9" />
+    <circle class="ys-lockdot" cx="73.3" cy="37.5" r="3.2" fill="#FFB000" stroke="none" />
+  </g>
+</svg>

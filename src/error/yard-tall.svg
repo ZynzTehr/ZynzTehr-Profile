@@ -1,0 +1,93 @@
+<svg class="yard-art yard-art--tall" viewBox="0 0 334 780" aria-hidden="true" focusable="false" fill="none" stroke="#211813" stroke-width="1.4" stroke-linecap="butt">
+  <g class="ya-main">
+    <path class="ya-ties" d="M36 0V780" stroke-width="20" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+    <path class="ya-rail" pathLength="1" d="M30 0V780" />
+    <path class="ya-rail" pathLength="1" d="M42 0V780" />
+    <circle class="ya-inbound" cx="36" cy="8" r="4" stroke="#9f7c46" />
+  </g>
+  <g class="ya-spur" data-for="lost">
+    <path class="ya-ties" d="M36 70L108 142H320" stroke-width="20" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+    <path class="ya-rail" pathLength="1" d="M42 67.5L110.5 136H325" />
+    <path class="ya-rail" pathLength="1" d="M30 72.5L105.5 148H325" />
+    <path class="ya-stop" fill="#211813" stroke="none" transform="translate(327.5 142) rotate(90) scale(1.6) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+  </g>
+  <g class="ya-lead">
+    <path class="ya-ties" d="M36 336L100 656" stroke-width="16" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+    <path class="ya-rail" pathLength="1" d="M40.9 335L104.9 655" />
+    <path class="ya-rail" pathLength="1" d="M31.1 337L95.1 657" />
+  </g>
+  <g class="ya-siding" data-s="1">
+    <path class="ya-ties" d="M48.8 400H319" stroke-width="16" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+    <path class="ya-rail" pathLength="1" d="M48.8 395H325" />
+    <path class="ya-rail" pathLength="1" d="M48.8 405H325" />
+    <path class="ya-stop" fill="#211813" stroke="none" transform="translate(328 400) rotate(90) scale(1.6) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <circle class="ya-ring" cx="48.8" cy="400" r="4.5" fill="#f7f1e6" />
+  </g>
+  <g class="ya-siding" data-s="2">
+    <path class="ya-ties" d="M61.6 464H319" stroke-width="16" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+    <path class="ya-rail" pathLength="1" d="M61.6 459H325" />
+    <path class="ya-rail" pathLength="1" d="M61.6 469H325" />
+    <path class="ya-stop" fill="#211813" stroke="none" transform="translate(328 464) rotate(90) scale(1.6) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <circle class="ya-ring" cx="61.6" cy="464" r="4.5" fill="#f7f1e6" />
+  </g>
+  <g class="ya-siding" data-s="3">
+    <path class="ya-ties" d="M74.4 528H319" stroke-width="16" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+    <path class="ya-rail" pathLength="1" d="M74.4 523H325" />
+    <path class="ya-rail" pathLength="1" d="M74.4 533H325" />
+    <path class="ya-stop" fill="#211813" stroke="none" transform="translate(328 528) rotate(90) scale(1.6) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <circle class="ya-ring" cx="74.4" cy="528" r="4.5" fill="#f7f1e6" />
+  </g>
+  <g class="ya-siding" data-s="4">
+    <path class="ya-ties" d="M87.2 592H319" stroke-width="16" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+    <path class="ya-rail" pathLength="1" d="M87.2 587H325" />
+    <path class="ya-rail" pathLength="1" d="M87.2 597H325" />
+    <path class="ya-stop" fill="#211813" stroke="none" transform="translate(328 592) rotate(90) scale(1.6) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <circle class="ya-ring" cx="87.2" cy="592" r="4.5" fill="#f7f1e6" />
+  </g>
+  <g class="ya-siding" data-s="5">
+    <path class="ya-ties" d="M100 656H319" stroke-width="16" stroke-dasharray="1.4 9" stroke-opacity=".45" />
+    <path class="ya-rail" pathLength="1" d="M100 651H325" />
+    <path class="ya-rail" pathLength="1" d="M100 661H325" />
+    <path class="ya-stop" fill="#211813" stroke="none" transform="translate(328 656) rotate(90) scale(1.6) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    <circle class="ya-ring" cx="100" cy="656" r="4.5" fill="#f7f1e6" />
+  </g>
+  <g class="ya-dim" data-for="lost" stroke="#5b4a3e" stroke-width=".9">
+    <path class="ya-dim-line" pathLength="1" d="M116 116H316" />
+    <path d="M116 110V122M316 110V122M112 120L120 112M312 120L320 112" />
+  </g>
+  <g class="ya-routes" stroke="#a64028" stroke-width="1.8">
+    <path class="ya-route ya-route--common" pathLength="1" d="M36 0V70" />
+    <path class="ya-route ya-route--spur" data-for="lost" pathLength="1" d="M36 70L108 142H306" />
+    <path class="ya-route ya-route--main" pathLength="1" d="M36 70V772" />
+    <path class="ya-route-head" d="M29 764L36 777L43 764" stroke-linejoin="miter" />
+  </g>
+  <g class="ya-car">
+    <path class="ya-hitch" d="M142 142H150M300 142H306" stroke-width="1.5" />
+    <rect x="150" y="129" width="150" height="26" rx="2" fill="#f7f1e6" fill-opacity=".95" stroke-width="1.5" />
+    <path d="M162 129V155M288 129V155" stroke-width="1" stroke-opacity=".7" />
+    <text class="ya-mark" x="225" y="147.6" text-anchor="middle" fill="#211813" stroke="none" font-size="16">ZT __CAR__</text>
+    <circle cx="180" cy="142" r="4" stroke-width="1.2" />
+    <circle cx="270" cy="142" r="4" stroke-width="1.2" />
+    <circle class="ya-tack" cx="225" cy="155" r="3.5" fill="#a64028" stroke="none" />
+  </g>
+  <g class="ya-stand">
+    <path class="ya-pole" d="M60 70H42" />
+    <rect x="60" y="38" width="44" height="44" rx="8.1" fill="#211813" stroke="none" />
+    <rect x="60.7" y="38.7" width="42.6" height="42.6" rx="7.5" stroke="#3A2D25" stroke-opacity=".55" stroke-width="1" />
+    <g transform="translate(60 38) scale(1.375)" fill="#F7F1E6" stroke="none">
+      <path d="M6.5 8.5H19.5V11.3L11.2 20.7H18.5V23.5H6.5V20.7L14.8 11.3H6.5V8.5Z" />
+      <path d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+    </g>
+    <circle class="ya-socket" cx="93.3" cy="51.5" r="3.2" stroke="#F7F1E6" stroke-opacity=".5" stroke-width=".9" />
+    <circle class="ya-socket" cx="96.6" cy="67.2" r="3.2" stroke="#F7F1E6" stroke-opacity=".5" stroke-width=".9" />
+    <circle class="ya-pulse" cx="96.6" cy="67.2" r="3.2" stroke="#FFB000" stroke-width="1.2" />
+    <circle class="ya-lockdot" cx="93.3" cy="51.5" r="3.2" fill="#FFB000" stroke="none" />
+  </g>
+  <g class="ya-block" data-for="hold">
+    <path fill="#211813" stroke="none" transform="translate(36 302) rotate(180) scale(2.4) translate(-21 -14.9)" d="M16.5 13.5H25.5V16.3H22.45V23.5H19.55V16.3H16.5V13.5Z" />
+  </g>
+  <g class="ya-leader" data-for="lost" stroke="#5b4a3e" stroke-width=".9">
+    <path class="ya-leader-line" pathLength="1" d="M225 159V190" />
+    <circle cx="225" cy="191" r="1.8" fill="#5b4a3e" stroke="none" />
+  </g>
+</svg>

@@ -21,6 +21,7 @@ import {
 } from "../lib/scrollEngine";
 import { Act02Craft } from "./Act02Craft";
 import { Act03Stack } from "./Act03Stack";
+import { ErrorBoundary } from "./ErrorBoundary";
 import { MagneticAction } from "./MagneticAction";
 import { PlumbTrackSvg } from "./ScrollPlumbBar";
 
@@ -1374,13 +1375,15 @@ export function HeroJourneyStage({
                 </picture>
                 {renderDualHeroVideos()}
                 {reducedMotion ? (
-                  <Suspense fallback={null}>
-                    <MonarchReliefCanvas
-                      progressRef={progressRef}
-                      sourceImgRef={heroImgRef}
-                      videoActive={anyHeroVideoActive}
-                    />
-                  </Suspense>
+                  <ErrorBoundary fallback={null}>
+                    <Suspense fallback={null}>
+                      <MonarchReliefCanvas
+                        progressRef={progressRef}
+                        sourceImgRef={heroImgRef}
+                        videoActive={anyHeroVideoActive}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
                 ) : null}
               </div>
             </div>
@@ -1636,13 +1639,16 @@ export function HeroJourneyStage({
 
                 <div ref={shaderWrapRef} className="absolute inset-0">
                   {introSettled || reducedMotion ? (
-                    <Suspense fallback={null}>
-                      <MonarchReliefCanvas
-                        progressRef={progressRef}
-                        sourceImgRef={heroImgRef}
-                        videoActive={anyHeroVideoActive}
-                      />
-                    </Suspense>
+                    // The relief canvas is decoration: if its chunk fails to load, keep the still plate, not a crash page.
+                    <ErrorBoundary fallback={null}>
+                      <Suspense fallback={null}>
+                        <MonarchReliefCanvas
+                          progressRef={progressRef}
+                          sourceImgRef={heroImgRef}
+                          videoActive={anyHeroVideoActive}
+                        />
+                      </Suspense>
+                    </ErrorBoundary>
                   ) : null}
                 </div>
 

@@ -109,21 +109,35 @@
         "poster": "/media/builds/pocketstead/reel-970995d712.webp",
         "source": "repo"
       }
+    },
+    "crypto-dunks-opend": {
+      "id": "crypto-dunks-opend",
+      "title": "Crypto Dunks Opend",
+      "href": "https://zynztehr.github.io/crypto-dunks-opend/",
+      "sourceHref": "https://github.com/ZynzTehr/crypto-dunks-opend",
+      "reel": null
+    },
+    "zyngr-token-faucet": {
+      "id": "zyngr-token-faucet",
+      "title": "Zyngr Token Faucet",
+      "href": "https://zynztehr.github.io/zyngr-token-faucet/",
+      "sourceHref": "https://github.com/ZynzTehr/zyngr-token-faucet",
+      "reel": null
     }
   },
   "toolBuilds": {
     "typescript": [
       {
+        "projectId": "zyngr-token-faucet",
+        "usage": "ZYNGR token faucet dApp built with, React, and Webpack on the Internet Computer."
+      },
+      {
+        "projectId": "crypto-dunks-opend",
+        "usage": "CryptoDunks / OpenD NFT marketplace built with, React, and Webpack on the Internet."
+      },
+      {
         "projectId": "pocketstead",
         "usage": "Typed money pockets and shortfall math, with no storage or network APIs."
-      },
-      {
-        "projectId": "job-seance",
-        "usage": "Typed ghost-job scoring rubrics, Prisma models, and Next.js route contracts."
-      },
-      {
-        "projectId": "vscode-fx",
-        "usage": "Typed VS Code extension runtime coordinating ten pure-CSS editor effects."
       }
     ],
     "react-19": [
@@ -298,16 +312,16 @@
     ],
     "github-actions": [
       {
+        "projectId": "zyngr-token-faucet",
+        "usage": "ZYNGR token faucet dApp built with, React, and Webpack on the Internet Computer."
+      },
+      {
+        "projectId": "crypto-dunks-opend",
+        "usage": "CryptoDunks / OpenD NFT marketplace built with, React, and Webpack on the Internet."
+      },
+      {
         "projectId": "pocketstead",
         "usage": "Lint, test and build gates, weekly link checks, and a live privacy audit."
-      },
-      {
-        "projectId": "webgl-portfolio",
-        "usage": "Weekly scheduled repository sync and custom-domain Pages deployment."
-      },
-      {
-        "projectId": "atelier-folio",
-        "usage": "Scheduled repository sync, 3D contribution SVGs, and verification gates."
       }
     ],
     "vercel": [

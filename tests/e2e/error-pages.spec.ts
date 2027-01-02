@@ -137,6 +137,16 @@ test.describe("Wrong Spur error surfaces", () => {
     }
   });
 
+  test("the handwritten note stays clear of the chapter beside it in a short laptop window", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 1366, height: 657 });
+    await page.goto("/a/b/c");
+    await page.evaluate(() => document.fonts.ready);
+    const note = (await page.locator(".yard-hand").boundingBox())!;
+    const chapter = (await page.getByRole("link", { name: "Capabilities & Craft" }).getByText("II").boundingBox())!;
+    expect(note.x + note.width).toBeLessThanOrEqual(chapter.x);
+  });
+
   test("RICH: desktop lights the sheet after it settles; phones never fetch three.js", async ({ page, browser }) => {
     await page.goto("/a/b/c");
     await expect(page.locator("html")).toHaveAttribute("data-rich", "on", { timeout: 15000 });

@@ -221,7 +221,7 @@ export const HERO_CONTENT: HeroContent = {
   lastName: "BUCIO",
   locationLabel: "Menifee, Southern California",
   roleLine: "Full-Stack & Applied AI Software Engineer",
-  lead: "Crafting tactile web interfaces, resilient TypeScript backends, and practical AI workflows shaped by eleven years of real-world operations.",
+  lead: "Crafting tactile web interfaces, resilient TypeScript backends, and practical AI workflows shaped by nearly twenty years of real-world operations.",
   handNote: "California light, cotton rag & working code",
   primaryCtaLabel: "Explore Portfolio",
   secondaryCtaLabel: "Connect",
@@ -229,20 +229,20 @@ export const HERO_CONTENT: HeroContent = {
 
 export const JOURNEY_CONTENT: JourneyContent = {
   eyebrow: "Chapter I · Origin & Discipline",
-  headlinePlain: "Eleven years in the yard.",
+  headlinePlain: "Nearly twenty years in the yard.",
   headlineAccent: "Since 2024, in code.",
   milestones: [
-    { period: "2012 to 2023", label: "Southern California Class 8 Freight & Fleet Operations" },
+    { period: "2005 to 2023", label: "Southern California Class 8 Freight & Fleet Operations" },
     {
       period: "2024 to Present",
       label: "The Last Mile, Fair Chance Futures & Next Chapter",
     },
   ],
   paragraphs: [
-    "From 2012 to 2023 across Southern California Class 8 freight yards, dispatch desks, and preventive fleet maintenance bays, every day came down to clear handoffs, calm triage under pressure, and systems that held together at five in the morning.",
+    "From 2005 to 2023 across Southern California Class 8 freight yards, dispatch desks, and preventive fleet maintenance bays, every day came down to clear handoffs, calm triage under pressure, and systems that held together at five in the morning.",
     "Since 2024, trained through The Last Mile, Fair Chance Futures' PAISE Program, and Next Chapter's applied AI, that operational discipline shapes how every interface, typed service boundary, and forward-looking AI workflow gets built to stay readable under stress and verified end to end.",
   ],
-  handNote: "2012-2023 operations · 2024-present engineering",
+  handNote: "2005-2023 operations · 2024-present engineering",
 };
 
 export const CRAFT_CONTENT: CraftSectionContent = {

@@ -49,6 +49,23 @@ describe("ErrorBoundary", () => {
     ]);
   });
 
+  it("keeps its links on the version of the site the visitor was sent", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    window.history.replaceState(null, "", "/logistics");
+    try {
+      render(
+        <ErrorBoundary fallback={<CrashFallback />}>
+          <Boom />
+        </ErrorBoundary>,
+      );
+      const own = Array.from(document.querySelectorAll('a[href^="/"]'), (link) => link.getAttribute("href"));
+      expect(own).toHaveLength(7);
+      expect(own.filter((href) => !href?.startsWith("/logistics/"))).toEqual([]);
+    } finally {
+      window.history.replaceState(null, "", "/");
+    }
+  });
+
   it("numbers the hold order and its car by the clock when the page stopped", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.useFakeTimers({ now: new Date(2026, 11, 17, 9, 5) });

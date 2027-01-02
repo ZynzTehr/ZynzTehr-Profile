@@ -1,6 +1,27 @@
 {
   "ignoreCommand": "base=\"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\"; if git cat-file -e \"$base^{commit}\" 2>/dev/null; then git diff --quiet \"$base\" HEAD -- . ':!profile-3d-contrib' ':!README.md' ':!.github'; else exit 1; fi",
+  "redirects": [
+    {
+      "source": "/(AI|Ai){/}?",
+      "destination": "/ai",
+      "permanent": false
+    },
+    {
+      "source": "/(Logistics|LOGISTICS){/}?",
+      "destination": "/logistics",
+      "permanent": false
+    }
+  ],
   "headers": [
+    {
+      "source": "/(ai/?|logistics/?|resume/.+)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
     {
       "source": "/media/builds/(.*)",
       "headers": [

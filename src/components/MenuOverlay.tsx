@@ -6,6 +6,7 @@ import {
   GITHUB_REPOS_URL,
   PORTFOLIO_URL,
 } from "../data/profileContent";
+import { resumeFor } from "../data/resumes";
 import {
   focusAnchorTarget,
   lockPageScroll,
@@ -513,6 +514,12 @@ export function MenuOverlay({
                     >
                       ↗
                     </span>
+                  </a>
+                  <a
+                    href={resumeFor(window.location.pathname).href}
+                    className="editorial-btn-sheen inline-flex min-h-11 items-center border border-[#f4eee3]/26 px-4 py-2 font-medium text-[var(--ink-cream)] transition-all duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#f4eee3]/55 hover:bg-[#f4eee3]/10"
+                  >
+                    Resume
                   </a>
                   <a
                     href={GITHUB_REPOS_URL}

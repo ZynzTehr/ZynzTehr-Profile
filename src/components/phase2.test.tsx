@@ -105,7 +105,7 @@ describe("Phase 2: MonarchReliefCanvas, MenuOverlay, and Hero-Only Name Rule", (
     const chapterBar = document.querySelector('[data-slot="chapter-bar"]');
     expect(chapterBar?.querySelector('[class*="accent-amber-dot"]')).toBeNull();
     const homeStatusLink = chapterBar?.querySelector('a[href="#hero"]');
-    expect(homeStatusLink?.querySelectorAll("span").length).toBe(1);
+    expect(homeStatusLink?.querySelectorAll("span").length).toBe(3);
 
     const topLine = menuTrigger.querySelector('[data-slot="menu-line-top"]');
     const bottomLine = menuTrigger.querySelector('[data-slot="menu-line-bottom"]');

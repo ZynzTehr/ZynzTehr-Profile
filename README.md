@@ -173,7 +173,7 @@ Software is moving past static CRUD screens and isolated chat boxes toward syste
 
 This repository, `ZynzTehr-Profile`, hosts two decoupled runtime deliverables from a single Git tree alongside links to the external portfolio repository `ZynzTehr-Portfolio`:
 
-1. **The Atelier Folio web profile in `index.html`, `src/`, and `public/`.** A Vite 8, React 19, and TypeScript 5.8 static single-page application deployed to Vercel at `https://jorgebucio.com/` with permanent `308` redirect alias `https://zynztehr.dev/`. On viewports matching `min-width: 900px` and `min-height: 680px` with `prefers-reduced-motion: no-preference`, `HeroJourneyStage.tsx` pins one unified `540%` scroll stage via `ScrollTrigger` id `hero-journey-pin` across Act 00 `00-hero`, Act 01 `01-journey`, Act 02 `02-craft`, and Act 03 `03-stack` around a single shared `MonarchPlateFrame` that shrinks into an espresso mat, flips `-180deg` on its Y axis into a `#f7f1e6` cotton-rag card, and expands to `100vw x 100svh` in `#1f2e26` botanical olive before releasing into sticky Act 04 `04-portfolio` and slide-over Act 05 `05-connect`. Narrower viewports, shorter viewports, and `prefers-reduced-motion: reduce` sessions render vertical stacked sections with native scroll.
+1. **The Atelier Folio web profile in `index.html`, `src/`, and `public/`.** A Vite 8, React 19, and TypeScript 5.8 static single-page application deployed to Vercel at `https://jorgebucio.com/` with permanent `308` redirect alias `https://zynztehr.dev/`. On viewports matching `min-width: 900px` and `min-height: 680px` with `prefers-reduced-motion: no-preference`, `HeroJourneyStage.tsx` pins one unified `540%` scroll stage via `ScrollTrigger` id `hero-journey-pin` across Act 00 `00-hero`, Act 01 `01-journey`, Act 02 `02-craft`, and Act 03 `03-stack` around a single shared `MonarchPlateFrame` that shrinks into an espresso mat, flips `-180deg` on its Y axis into a `#f7f1e6` cotton-rag card, and expands to `100vw x 100svh` in `#1f2e26` botanical olive before releasing into sticky Act 04 `04-portfolio` and slide-over Act 05 `05-connect`. Narrower viewports, shorter viewports, and `prefers-reduced-motion: reduce` sessions render vertical stacked sections with native scroll. The build also writes three resume pages and two more versions of the folio, listed under [Resume addresses](#resume-addresses).
 2. **GitHub README telemetry in `api/streak.js`, `profile-3d-contrib/`, and `.github/workflows/`.** Serverless and scheduled SVG generators rendered exclusively inside GitHub Markdown. `api/streak.js` serves the owner-locked Vercel streak SVG at `/api/streak?user=ZynzTehr`, while GitHub Actions update the contribution snake on the `output` branch and 3D contribution SVGs under `profile-3d-contrib/`.
 
 ---
@@ -185,16 +185,19 @@ This repository, `ZynzTehr-Profile`, hosts two decoupled runtime deliverables fr
 | `index.html` | HTML entry shell preloading `/media/hero-monarch.avif`, mounting `#root`, and linking `/icon.svg`, `/favicon.ico`, and `/apple-touch-icon.png` | Yes |
 | `src/App.tsx` | Top-level React coordinator managing `activeAct`, `MenuOverlay`, `ColophonSheet`, `ScrollPlumbBar`, desktop versus stacked stage branching, and `Cmd+K` or `Ctrl+K` index toggle | Yes |
 | `src/data/profileContent.ts` and `src/data/stackBuilds.json` | Single typed source of truth for copy, canonical URLs, `SEO_META`, 4 craft disciplines, the 18-tool cross-column pairing index, and synced shipped-build metadata | Yes |
+| `src/data/resumes.ts` | List of the three site versions, each with the address to send and the resume it leads to. `ChapterBar`, `MenuOverlay`, `Act05Connect`, `CrashFallback`, `vite.config.ts`, and the resume script all read it | Yes |
 | `src/lib/scrollEngine.ts` | Registers GSAP plugins, initializes desktop fine-pointer `Lenis` with `syncTouch: false`, exposes `navigateToAnchor`, and gates ambient video playback | Yes |
 | `src/canvas/MonarchReliefCanvas.tsx` | Lazy-loaded `three` WebGL displaced relief mesh, raking caustic lighting, and floating dust `Points` capped at `dpr <= 1.5` and active only in Act 00 | Yes, code-split into `three` chunk |
 | `src/components/` | `ChapterBar`, `ScrollPlumbBar`, `MenuOverlay`, `HeroJourneyStage`, `Act02Craft`, `Act03Stack`, `Act04Portfolio`, `Act05Connect`, `ColophonSheet`, `MagneticAction`, and Vitest component suites | Yes, excluding `*.test.tsx` |
 | `src/styles/` | Tailwind CSS v4 entry `index.css`, self-hosted `@fontsource*` font imports, metric-matched fallback faces, and custom paper and linen material classes in `materials.css` | Yes |
 | `public/` | Static `Yard Switch ZT` icons `icon.svg`, `favicon.ico`, and `apple-touch-icon.png`, `hero-monarch.{avif,webp,jpg}`, `portfolio-porch.{avif,webp,jpg}`, `paper-grain.webp`, `Veo 3.1` `.webm` and `.mp4` video assets, and mirrored build reels under `public/media/builds/` | Copied verbatim to `dist/` |
+| `resume/` and `public/resume/` | Three static resume pages and their one-page PDFs, all written by `scripts/sync-resumes.mjs`. Edit the resume `.md` files instead of these | Yes |
 | `docs/asset-requests.md` | Prompt and `ffmpeg` encoding specification for Google Labs Whisk and Google Labs Flow media drops | No |
 | `scripts/sync-stack-builds.mjs` and `scripts/sync-stack-builds.d.mts` | Idempotent GitHub repository sync script inspecting package manifests, workflows, and live deployment URLs to update `src/data/stackBuilds.json` and mirror content-keyed H.264 and WebP build reels into `public/media/builds/` from `assets-raw/builds/` or upstream trees | No |
+| `scripts/sync-resumes.mjs` | macOS script that reads the three resume `.md` files from a folder outside this repository. It writes the pages and PDFs above. Beside the `.md` files it also writes private PDFs, which keep the phone number | No |
 | `api/streak.js` and `api/streak.d.ts` | Vercel Node serverless SVG endpoint locked to GitHub login `ZynzTehr` | No, deployed as Vercel Function |
 | `profile-3d-contrib/`, `.github/ISSUE_TEMPLATE/`, `.github/actions/`, and `.github/workflows/` | GitHub Issue forms, push and pull request workflow `ci.yml`, composite dependency installer `setup-node-deps`, scheduled workflows `3d-contrib.yml`, `snake.yml`, and `sync-stack-builds.yml`, plus generated 3D contribution SVGs consumed only by `README.md` | No |
-| `tests/e2e/profile.spec.ts` and `tests/e2e/webkit.spec.ts` | Playwright and `@axe-core/playwright` desktop, midpoint, tablet, mobile, reduced-motion, `README.md`, and Safari WebKit regression suites | No |
+| `tests/e2e/profile.spec.ts`, `tests/e2e/resume.spec.ts`, and `tests/e2e/webkit.spec.ts` | Playwright and `@axe-core/playwright` desktop, midpoint, tablet, mobile, reduced-motion, resume, `README.md`, and Safari WebKit regression suites | No |
 
 ---
 
@@ -215,6 +218,21 @@ Vite inspects `public/media/` at startup and injects three boolean constants dec
 * Chapter anchors `#hero` for `00-hero`, `#journey` for `01-journey`, `#craft` for `02-craft`, `#stack` for `03-stack`, `#portfolio` for `04-portfolio`, and `#connect` for `05-connect` route through `navigateToAnchor` in `src/lib/scrollEngine.ts`. On pinned desktop viewports, `#hero`, `#journey`, `#craft`, and `#stack` resolve directly to `hero-journey-pin` progress stops `0`, `0.235`, `0.535`, and `0.955`.
 * Pressing `Cmd+K` or `Ctrl+K` toggles the native `<dialog>` chapter index in `MenuOverlay.tsx`; pressing `Escape` dismisses `MenuOverlay` or `ColophonSheet` and restores focus to its trigger button.
 
+### Resume addresses
+
+| Address | What opens |
+| :--- | :--- |
+| `/` | The folio, with every Resume link leading to the Full Stack resume |
+| `/ai` | The folio, with every Resume link leading to the AI Applications resume and a matching link preview |
+| `/logistics` | The folio, with every Resume link leading to the Logistics Software resume and a matching link preview |
+| `/resume`, `/resume/ai`, and `/resume/logistics` | That resume as a web page, with a button for its one-page PDF and links back to the matching folio |
+
+* **Local addresses.** `npm run build` writes `/ai/` and `/logistics/`, so `npm run dev` answers both with a 404. Vite needs the final slash on all of these addresses, and Vercel does not.
+* **Capital letters.** `vercel.json` redirects `/AI`, `/Ai`, `/Logistics`, and `/LOGISTICS` to the lowercase address. Any other capital form, such as `/Resume`, gets the 404 page.
+* **Link previews.** The preview title and text for `/ai` and `/logistics` are in `src/data/resumes.ts`, so check them when a resume changes. A resume page takes its preview text from the first sentence of its summary.
+* **Search engines.** `vercel.json` sends `X-Robots-Tag: noindex` for `/ai`, `/logistics`, their two resumes, and all three PDFs. `/` and `/resume` stay searchable.
+* **Changing a resume.** Edit its `.md` file, run `npm run sync:resumes -- "<folder>"` with the folder that holds the three `.md` files, then make the same edit in its Word file. The script writes nothing unless every PDF fits on one page and has all the words of its `.md` file, apart from the phone number in the public copies.
+
 ### Serverless streak endpoint at `GET /api/streak`
 
 * **Accepted query parameters.** `user` omitted or case-insensitively equal to `"ZynzTehr"`, plus optional `hide_border` where `"true"` is the default and `"false"` renders the outer rectangle stroke.
@@ -226,10 +244,11 @@ Vite inspects `public/media/` at startup and injects three boolean constants dec
 
 ## Invariants
 
-1. **Hero-Only Name Rule.** `[data-act="00-hero"]` is the sole visible webpage section rendering `"Jorge"` or `"Bucio"`, with each word measuring `>= 230px` wide at `1440x900`. Visible text and `alt` or `aria-label` strings across `[data-act="01-journey"]` through `[data-act="05-connect"]`, `ChapterBar`, `MenuOverlay`, and `ColophonSheet` must yield zero matches for `/jorge|bucio/i` after stripping literal endpoint addresses `jorgeforwork88@gmail.com` and `work.jorgebucio.com`.
+1. **Hero-Only Name Rule.** `[data-act="00-hero"]` is the sole visible folio section rendering `"Jorge"` or `"Bucio"`, with each word measuring `>= 230px` wide at `1440x900`. Visible text and `alt` or `aria-label` strings across `[data-act="01-journey"]` through `[data-act="05-connect"]`, `ChapterBar`, `MenuOverlay`, and `ColophonSheet` must yield zero matches for `/jorge|bucio/i` after stripping literal endpoint addresses `jorgeforwork88@gmail.com` and `work.jorgebucio.com`. The rule does not cover the resume pages, which open with the full name.
 2. **README-Only GitHub Telemetry.** The Web Profile DOM renders zero GitHub contribution snakes, zero `/api/streak` cards, and zero `profile-3d-contrib` SVGs.
 3. **Read-Only Page.** The Web Profile renders zero `<form>`, `<input>`, `<textarea>`, pricing tables, or full project case-study galleries; Act 03 surfaces compact related-build proof links on tool selection while full interactive showcases live at `https://work.jorgebucio.com/`.
 4. **Desktop Typography and Mobile Geometry Floors.** All visible desktop typography computes to `>= 14px`, mobile `390x844` maintains `document.documentElement.scrollWidth === 390` across all scroll stops, and `MonarchReliefCanvas` halts `requestAnimationFrame` whenever `[data-act="00-hero"]` leaves the viewport, `progressRef` reaches `0.25` at pinned stage progress `0.0325`, or `prefers-reduced-motion: reduce` is active.
+5. **No phone number.** This repository is public, so its resume pages and PDFs show the email address only. `scripts/sync-resumes.mjs` removes the number, and `src/data/resumes.test.ts` fails if a page contains one.
 
 ---
 
@@ -248,8 +267,9 @@ Prerequisites: Node.js `>= 22`, `npm`, and Playwright Chrome or Chromium plus op
 ```bash
 npm ci
 npm run sync:builds # Optional live GitHub repository and reel sync into src/data/stackBuilds.json and public/media/builds/
+npm run sync:resumes -- "<folder>" # Optional rebuild of the resume pages and PDFs, needs macOS, Google Chrome, and Node.js 22.18 or newer
 npm run check      # TypeScript strict typecheck across src/, api/, tests/, and config
-npm test           # Vitest unit and component suites for profileContent, sync script, api/streak, and Acts 00 to 05
+npm test           # Vitest unit and component suites for profileContent, resumes, sync scripts, api/streak, and Acts 00 to 05
 npm run build      # Production TypeScript and Vite bundle into dist/
 npm run test:e2e   # Playwright and @axe-core/playwright desktop, tablet, mobile, reduced-motion, and WebKit suites
 ```

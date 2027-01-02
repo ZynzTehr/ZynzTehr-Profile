@@ -34,6 +34,7 @@ import {
   STACK_CONTENT,
   STACK_PROJECTS,
 } from "./profileContent";
+import { RESUMES } from "./resumes";
 
 const RETIRED_SKILLS = /\b(motoko|icp|jquery|bootstrap|ejs)\b/i;
 const PERSONAL_NAME = /\b(jorge|bucio)\b/i;
@@ -78,6 +79,7 @@ describe("profileContent invariants", () => {
         COLOPHON_CONTENT,
         MONARCH_IMAGE_ALT,
         PORTFOLIO_IMAGE_ALT,
+        RESUMES,
       },
       new Set(["href"]),
     );

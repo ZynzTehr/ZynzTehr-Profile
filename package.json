@@ -12,6 +12,7 @@
     "preview": "vite preview --port 4173 --strictPort",
     "check": "tsc --noEmit",
     "sync:builds": "node scripts/sync-stack-builds.mjs",
+    "sync:resumes": "node scripts/sync-resumes.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

@@ -5,6 +5,7 @@ import {
   HERO_CONTENT,
   PORTFOLIO_URL,
 } from "../data/profileContent";
+import { resumeFor } from "../data/resumes";
 import { navigateToAnchor, prefersReducedMotion } from "../lib/scrollEngine";
 
 export interface ChapterBarProps {
@@ -53,6 +54,9 @@ export function ChapterBar({
   const statusLabel = activeChapter
     ? `${activeChapter.numeral} · ${activeChapter.label}`
     : HERO_CONTENT.locationLabel;
+  // Two short lines leave room for every link. Screen readers still get the separator, and opacity keeps it in the
+  // line: sr-only would put a space before the comma.
+  const [firstLine, separator, secondLine] = statusLabel.split(/( · |, )/);
 
   const isDarkGround = DARK_ACTS.has(activeAct);
   const shouldShow = !hidden || menuOpen || focusedWithin;
@@ -94,21 +98,24 @@ export function ChapterBar({
             event.preventDefault();
             navigateToAnchor("#hero");
           }}
-          className="group inline-flex min-h-11 items-center px-1 font-utility text-[14px] font-medium tracking-[0.04em] sm:text-[15px]"
+          className="group inline-flex min-h-11 min-w-0 items-center px-1 font-utility text-[14px] font-medium tracking-[0.04em] sm:text-[15px]"
         >
           <span
             data-slot="chapter-status"
-            className="max-w-[235px] truncate transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 sm:max-w-none"
+            className="min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap leading-[1.2] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
           >
-            {statusLabel}
+            {firstLine}
+            <span className="opacity-0">{separator}</span>
+            <span className="block overflow-x-clip text-ellipsis">{secondLine}</span>
           </span>
         </a>
 
+        {/* Shrinks long before the label does, so enlarged text wraps these links first */}
         <nav
           aria-label="Chapter navigation"
-          className="flex items-center gap-1 font-utility text-[14px] sm:gap-2 sm:text-[15px]"
+          className="flex shrink-[9999] items-center gap-1 font-utility text-[14px] sm:gap-2 sm:text-[15px] lg:max-xl:gap-0"
         >
-          <div className="mr-2 hidden items-center gap-1 lg:flex">
+          <div className="mr-2 hidden items-center gap-1 lg:flex lg:max-xl:mr-0 lg:max-xl:gap-0">
             {CHAPTER_ITEMS.slice(0, 3).map((item) => {
               const isCurrent = item.actAttr === activeAct;
               return (
@@ -129,6 +136,13 @@ export function ChapterBar({
               );
             })}
           </div>
+
+          <a
+            href={resumeFor(window.location.pathname).href}
+            className="editorial-link-line hidden min-h-11 items-center px-3 font-medium opacity-90 transition-opacity duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-100 min-[360px]:inline-flex"
+          >
+            Resume
+          </a>
 
           <a
             href={PORTFOLIO_URL}

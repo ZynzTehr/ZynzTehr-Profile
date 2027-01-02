@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { PORTFOLIO_URL } from "../data/profileContent";
+import { resumeFor } from "../data/resumes";
 import legendMarkup from "../error/yard-legend.html?raw";
 import planMarkup from "../error/yard-plan.html?raw";
 import wideArt from "../error/yard-plan.svg?raw";
 import { DEPARTURE_MS, arrivalInProgress, settleSheet } from "../error/settle";
 import tallArt from "../error/yard-tall.svg?raw";
 
-// The 404 page's drawing in its "hold" state: static build-time markup plus a four-digit order number, so nothing
-// in it comes from user input.
-const holdFigure = (order: string) =>
+// The 404 page's drawing in its "hold" state: static build-time markup plus a four-digit order number and the address
+// of this version of the site from our own list, so nothing in it comes from user input.
+const holdFigure = (order: string, home: string) =>
   planMarkup
     .replace("<!--yard:wide-->", () => wideArt)
     .replace("<!--yard:tall-->", () => tallArt)
     .replaceAll("__STATE__", "hold")
     .replaceAll("__CAR__", order)
-    .replaceAll("__ORDER__", `No. ${order}`);
+    .replaceAll("__ORDER__", `No. ${order}`)
+    .replaceAll('href="/#', `href="${home}#`);
 
 // A dispatcher numbers a hold order by the clock: the local time the page stopped, as HHMM.
 const orderNumber = (now: Date) =>
@@ -35,7 +37,8 @@ const matches = (query: string) => {
 export function CrashFallback() {
   const sheetRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const [figure] = useState(() => holdFigure(orderNumber(new Date())));
+  const { home } = resumeFor(window.location.pathname);
+  const [figure] = useState(() => holdFigure(orderNumber(new Date()), home));
 
   useEffect(() => {
     // Undo what the failed page may have left behind: scroll locks, smooth scrolling, pins, open dialogs.
@@ -111,7 +114,7 @@ export function CrashFallback() {
       <header className="yard-bar">
         <div className="yard-bar__inner">
           <div className="yard-bar__left">
-            <a className="yard-bar__home editorial-link-line" href="/">
+            <a className="yard-bar__home editorial-link-line" href={home}>
               <span className="yard-bar__long">Menifee, Southern California</span>
               <span className="yard-bar__short">Menifee</span>
             </a>
@@ -122,7 +125,7 @@ export function CrashFallback() {
               Portfolio<span aria-hidden="true">&nbsp;↗</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <a className="editorial-link-line" href="/#connect">
+            <a className="editorial-link-line" href={`${home}#connect`}>
               Connect
             </a>
           </nav>

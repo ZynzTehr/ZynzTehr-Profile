@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { CONTACT_EMAIL, CONNECT_CONTENT } from "../data/profileContent";
+import { resumeFor } from "../data/resumes";
 import { ensureGsapPlugins, gsap, prefersReducedMotion, SplitText } from "../lib/scrollEngine";
 
 export interface Act05ConnectProps {
@@ -17,6 +18,11 @@ export function Act05Connect({
   colophonTriggerRef,
   slideOverStage = false,
 }: Act05ConnectProps) {
+  const resume = resumeFor(window.location.pathname);
+  const channels = [
+    { id: "resume", label: "Resume", valueLabel: resume.label, href: resume.href, external: false },
+    ...CONNECT_CONTENT.channels,
+  ];
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const sectionRef = useRef<HTMLElement | null>(null);
   const eyebrowRef = useRef<HTMLParagraphElement | null>(null);
@@ -272,7 +278,7 @@ export function Act05Connect({
               </div>
 
               <ul className="mt-4 divide-y divide-[#211813]/12">
-                {CONNECT_CONTENT.channels.map((channel) => (
+                {channels.map((channel) => (
                   <li key={channel.id} data-slot="connect-channel-item">
                     <a
                       href={channel.href}
@@ -289,7 +295,7 @@ export function Act05Connect({
                           aria-hidden="true"
                           className="font-utility text-[15px] transition-transform duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         >
-                          ↗
+                          {channel.external ? "↗" : "→"}
                         </span>
                       </span>
                     </a>

@@ -1445,13 +1445,9 @@
       font-size: 22px;
     }
 
+    /* The third line only keeps the note clear of the chapters on the wide plan */
     .yard-hand__br {
       display: none;
-    }
-
-    /* The hold note is longer than the lost one, so it keeps its two lines on the narrow plan */
-    .yard-hand [data-for="hold"] .yard-hand__br {
-      display: inline;
     }
 
     .yard-siding a {
@@ -1647,10 +1643,6 @@
 
     .yard-siding__name {
       font-size: 15px;
-    }
-
-    .yard-hand__br {
-      display: inline;
     }
   }
 

@@ -1516,7 +1516,7 @@ export function HeroJourneyStage({
 
             <h2
               id="journey-heading-stacked"
-              className="chapter-display-heading text-[clamp(3.15rem,13vw,5rem)] text-[var(--ink-cream)]"
+              className="chapter-display-heading text-balance text-[clamp(3.15rem,13vw,5rem)] text-[var(--ink-cream)]"
             >
               <span className="block">{JOURNEY_CONTENT.headlinePlain}</span>
               <span className="mt-1 block">
